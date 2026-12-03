@@ -4,6 +4,7 @@
 #
 #   ./setup.sh macos_settings   set everything below    (same: ./macos/setup.sh)
 #   ./setup.sh permissions      open each permission pane (same: ./macos/setup.sh permissions)
+#   ./setup.sh --uninstall macos  put every setting below back to macOS's default
 #
 # Values are copied from the Mac this repo comes from. To add a setting: run `defaults read > a`,
 # change it in System Settings, run `defaults read > b`, and `diff a b` shows the key to write here.
@@ -17,9 +18,9 @@ macos_settings() {
   defaults write NSGlobalDomain KeyRepeat -int 1         # 15 ms between repeats, faster than System Settings' fastest (2)
   defaults write NSGlobalDomain InitialKeyRepeat -int 20 # 300 ms before repeating starts (System Settings' shortest is 15)
   # Keyboard → Keyboard Shortcuts: ⌘Space (Spotlight, so Raycast can have it), ⌃Space and ⌃⌥Space (input sources)
-  hotkey_off 64 1048576
-  hotkey_off 60 262144
-  hotkey_off 61 786432
+  hotkey 64 1048576 false
+  hotkey 60 262144 false
+  hotkey 61 786432 false
   ok "keyboard: fast key repeat; ⌘Space, ⌃Space and ⌃⌥Space shortcuts off"
 
   # Trackpad → Tap to click, and Accessibility → Pointer Control → Trackpad Options. The built-in
@@ -53,6 +54,7 @@ macos_settings() {
     "/System/Applications/App Store.app" "/System/Applications/System Settings.app"; do
     [[ -d "$app" ]] && tiles+=("<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>file://${app// /%20}/</string><key>_CFURLStringType</key><integer>15</integer></dict></dict><key>tile-type</key><string>file-tile</string></dict>")
   done
+  [[ -f "$DOCK_BEFORE" ]] || { mkdir -p "$(dirname "$DOCK_BEFORE")" && defaults export com.apple.dock "$DOCK_BEFORE"; }
   defaults write com.apple.dock persistent-apps -array "${tiles[@]}"
   ok "Dock: auto-hide, on the left, ${#tiles[@]} apps, no recent apps"
 
@@ -61,16 +63,61 @@ macos_settings() {
   defaults write com.apple.finder FXDefaultSearchScope -string SCcf
   ok "Finder: list view, search the current folder"
 
+  # Screenshots (⌘⇧3, ⌘⇧4, ⌘⇧5) go to the clipboard, never a file; paste with ⌘V
+  defaults write com.apple.screencapture target -string clipboard
+  defaults write com.apple.screencapture target-screenshot -string clipboard
+  ok "screenshots: to the clipboard, no files"
+
   # Apply what can be applied now: restart the Dock and Finder, reload keyboard shortcuts
   killall Dock Finder 2>/dev/null
   /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null
   warn "log out and back in for key repeat, trackpad and dark mode"
 }
 
-# hotkey_off ID MODIFIERS: turn off a Space-key shortcut in Keyboard Shortcuts (49 = Space)
-hotkey_off() {
+# hotkey ID MODIFIERS true|false: turn a Space-key shortcut in Keyboard Shortcuts on or off (49 = Space)
+hotkey() {
   defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add "$1" \
-    "<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>$2</integer></array><key>type</key><string>standard</string></dict></dict>"
+    "<dict><key>enabled</key><$3/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>$2</integer></array><key>type</key><string>standard</string></dict></dict>"
+}
+
+DOCK_BEFORE="$HOME/.settings-backup/dock-before-macos-settings.plist"
+
+macos_uninstall() {
+  local d k
+  defaults delete NSGlobalDomain KeyRepeat 2>/dev/null
+  defaults delete NSGlobalDomain InitialKeyRepeat 2>/dev/null
+  if [[ -d /Applications/Raycast.app ]]; then
+    warn "Raycast is installed, so Spotlight's ⌘Space stays off (Raycast uses it)"
+  else
+    hotkey 64 1048576 true
+  fi
+  hotkey 60 262144 true
+  hotkey 61 786432 true
+  for d in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothMultitouch.trackpad; do
+    for k in Clicking TrackpadScroll TrackpadMomentumScroll Dragging DragLock TrackpadThreeFingerDrag; do
+      defaults delete "$d" "$k" 2>/dev/null
+    done
+  done
+  defaults -currentHost delete NSGlobalDomain com.apple.mouse.tapBehavior 2>/dev/null
+  for k in com.apple.trackpad.scrolling AppleInterfaceStyle NSGlassTintAmount NSGlassBuddyTintAmount NSGlassEverEditedInBuddy; do
+    defaults delete NSGlobalDomain "$k" 2>/dev/null
+  done
+  defaults delete com.apple.WindowManager EnableTiledWindowMargins 2>/dev/null
+  for k in autohide orientation show-recents; do defaults delete com.apple.dock "$k" 2>/dev/null; done
+  if [[ -f "$DOCK_BEFORE" ]] && defaults write com.apple.dock persistent-apps "$(plutil -extract persistent-apps xml1 -o - "$DOCK_BEFORE")"; then
+    rm "$DOCK_BEFORE"
+    ok "Dock apps put back as they were before ./setup.sh macos_settings"
+  else
+    ok "Dock apps kept (no copy from before ./setup.sh macos_settings)"
+  fi
+  defaults delete com.apple.finder FXPreferredViewStyle 2>/dev/null
+  defaults delete com.apple.finder FXDefaultSearchScope 2>/dev/null
+  defaults delete com.apple.screencapture target 2>/dev/null
+  defaults delete com.apple.screencapture target-screenshot 2>/dev/null
+  killall Dock Finder 2>/dev/null
+  /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null
+  ok "System Settings back to macOS's defaults (screenshots: Desktop)"
+  warn "log out and back in for key repeat, trackpad and light mode"
 }
 
 # Privacy permissions can't be scripted: macOS only takes them from a click. This opens each

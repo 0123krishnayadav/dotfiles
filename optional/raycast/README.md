@@ -31,3 +31,5 @@
 8. **Leave `Option+Space` alone:** it belongs to Hammerspoon's Dock ring. A Raycast hotkey on it wins and the ring doesn't open; clear it in Settings → Extensions.
 
 **Check:** `⌘ Space` opens Raycast, `Hyper T` opens Ghostty, typing `term` lists Ghostty first, and `Opt Cmd O` on a file in Finder opens File Actions.
+
+**Uninstall:** `./setup.sh --uninstall` doesn't cover Raycast (no tool folder): `brew uninstall --cask raycast`, and `rm -rf ~/Desktop/raycast-extension/file-actions` for File Actions.

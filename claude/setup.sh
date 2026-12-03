@@ -28,7 +28,7 @@ claude_settings() {
   json_set "$settings" '.statusLine = {type: "command", command: $cmd, padding: 0}' \
     --arg cmd "bash $HOME/.claude/statusline-command.sh" || return 1
   # Hooks from claude/hooks.json (sounds), merged per event so other hooks stay
-  json_set "$settings" '.hooks = ((.hooks // {}) + $h[0])' \
+  json_set "$settings" '.hooks = ((.hooks // {}) as $o | $o + ($h[0] | with_entries(.value = (($o[.key] // []) - .value) + .value)))' \
     --slurpfile h "$REPO/claude/hooks.json" || return 1
   # Mods: the folders in claude/mods/, separated by ':'
   mods=$(printf '%s:' "$REPO"/claude/mods/*/ | sed 's|/:|:|g')
@@ -38,7 +38,7 @@ claude_settings() {
 # Part of ./setup.sh --check
 claude_check() {
   t "Claude Code status line" claude_statusline_renders
-  t "Claude Code mods" claude_mods_validate
+  t "Claude Code mods (validate and tests)" claude_mods_validate
   claude_settings
 }
 
@@ -52,11 +52,27 @@ claude_mods_validate() {
     echo "Claude Code isn't installed, skipped"
     return
   }
-  local m
+  local m out
   for m in "$REPO"/claude/mods/*/; do
     claude plugin validate "$m" >/dev/null || {
       echo "$(basename "$m") fails: claude plugin validate $m"
       return 1
     }
+    out=$(claude plugin test "$m" 2>&1) || {
+      echo "$(basename "$m") tests fail: claude plugin test $m"
+      tail -8 <<<"$out"
+      return 1
+    }
   done
+}
+
+claude_uninstall() {
+  local settings="$HOME/.claude/settings.json"
+  [[ -f "$settings" ]] || return 0
+  json_set "$settings" 'del(.statusLine) | del(.env.CLAUDE_CODE_PLUGIN_DIRS)
+    | .hooks = ((.hooks // {}) | with_entries(.value -= ($h[0][.key] // [])) | with_entries(select(.value != [])))
+    | if .hooks == {} then del(.hooks) else . end
+    | if .env == {} then del(.env) else . end' \
+    --slurpfile h "$REPO/claude/hooks.json" || return 1
+  warn "Claude Code itself is kept: rm ~/.local/bin/claude and ~/.local/share/claude to remove it"
 }

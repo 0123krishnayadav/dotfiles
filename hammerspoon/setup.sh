@@ -65,3 +65,9 @@ hammerspoon_config() {
     return 1
   }
 }
+
+hammerspoon_uninstall() {
+  pgrep -xq Hammerspoon && osascript -e 'quit app "Hammerspoon"' >/dev/null
+  unlink_restore "$REPO/hammerspoon" "$HOME/.hammerspoon"
+  brew_remove --cask hammerspoon
+}

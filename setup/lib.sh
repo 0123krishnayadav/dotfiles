@@ -63,11 +63,12 @@ json_set() {
     return
   fi
   if [[ -f "$file" ]]; then backup "$file" cp; else mkdir -p "$(dirname "$file")" && echo '{}' >"$file"; fi
-  jq "$@" "$filter" "$file" >"$file.tmp" && mv "$file.tmp" "$file" && ok "updated $(tilde "$file")" ||
-    {
-      rm -f "$file.tmp"
-      return 1
-    }
+  if jq "$@" "$filter" "$file" >"$file.tmp" && mv "$file.tmp" "$file"; then
+    ok "updated $(tilde "$file")"
+  else
+    rm -f "$file.tmp"
+    return 1
+  fi
 }
 
 # The step's title, or fail if $1 isn't a step
@@ -107,6 +108,11 @@ run() {
     ;;
   --link)
     step "Links" links
+    exit
+    ;;
+  --uninstall)
+    shift
+    uninstall_tools "$@"
     exit
     ;;
   --no-apps) NO_APPS=1 ;;

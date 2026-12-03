@@ -14,3 +14,5 @@
 **Check:** `rustc --version` and `cargo --version`.
 
 `rustup update` downloads a few hundred MB, so it can look stuck for a while.
+
+**Uninstall:** `rustup self uninstall`.

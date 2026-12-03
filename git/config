@@ -1,6 +1,8 @@
+# GitHub's private address, so this public repo doesn't show your email. Another one for
+# this Mac (or your real one in commits): ~/.gitconfig.local
 [user]
 	name = Krishna Yadav
-	email = 0123krishnayadav@gmail.com
+	email = 34827447+0123krishnayadav@users.noreply.github.com
 [init]
 	defaultBranch = main
 [core]

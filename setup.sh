@@ -7,15 +7,18 @@
 #   ./setup.sh --check       change nothing: test the configs and that this Mac matches the repo
 #   ./setup.sh neovim links  run only these steps (--help lists them)
 #   ./setup.sh --optional    every step in OPTIONAL_STEPS
+#   ./setup.sh --uninstall nvim lazygit   undo these tools' setup: links, settings, their apps
 #   ./setup.sh --help        this text and the list of steps
 #
 # Each folder in TOOLS has a setup.sh with its part: LINKS+=(repo/path path/under/~), its steps,
-# and optionally <tool>_link (runs after linking) and <tool>_check (runs in --check).
-# setup/ holds the shared parts: helpers and commands (lib.sh), Homebrew, the --check run.
+# and optionally <tool>_link (runs after linking), <tool>_check (runs in --check) and
+# <tool>_uninstall (runs in --uninstall, before its links are removed).
+# setup/ holds the shared parts: helpers and commands (lib.sh), Homebrew, --check, --uninstall.
 #
 # Testing setup itself without a new Mac:
 #   HOME=$(mktemp -d) ./setup.sh --link   the link step in an empty home folder (run it twice)
-#   Everything: a throwaway macOS VM (Tart with a "vanilla" image), then ./setup.sh --check there
+#   Everything: GitHub does a full run on a fresh Mac, then --check, on every push to main
+#   (.github/workflows/fresh-mac.yml, Actions tab); or by hand in a throwaway macOS VM (Tart)
 
 set -u
 
@@ -33,7 +36,7 @@ TOOLS=(zsh git ssh nvim lazygit theme ghostty karabiner claude vscode hammerspoo
 # the app keeps its own files there.
 LINKS=()
 
-for f in "$REPO"/setup/{lib,homebrew,check}.sh; do source "$f"; done
+for f in "$REPO"/setup/{lib,homebrew,check,uninstall}.sh; do source "$f"; done
 for tool in "${TOOLS[@]}"; do source "$REPO/$tool/setup.sh"; done
 
 # Every step, in the order a full run does them: function, then title.

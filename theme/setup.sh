@@ -36,3 +36,9 @@ delta_theme() {
     return 1
   fi
 }
+
+theme_uninstall() {
+  command -v bat >/dev/null || return 0
+  XDG_CONFIG_HOME="$HOME/.config" XDG_CACHE_HOME="$HOME/.cache" bat cache --build >/dev/null &&
+    ok "bat theme cache rebuilt"
+}

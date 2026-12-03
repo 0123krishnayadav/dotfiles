@@ -18,6 +18,10 @@ My macOS setup: shell, editor, terminal, keyboard and app config, plus `setup.sh
    It asks for your password and takes 15–30 minutes. It's safe to re-run: each step skips what's done, and it stops at the first failure. `./setup.sh --no-apps` skips the Brewfile's apps (everything else still runs), `./setup.sh --link` only links the configs, and `./setup.sh neovim` runs just that step (`./setup.sh --help` lists them all).
 4. Open Ghostty and work through the list below.
 
+## Uninstall
+
+`./setup.sh --uninstall nvim lazygit` (any of the folders with a `setup.sh`) undoes that tool's part of the setup after asking once: it removes the tool's links and puts back the newest file each one replaced from `~/.settings-backup/`, removes what its setup added (Neovim's plugins, Claude Code's keys and hooks in `settings.json`; Oh My Zsh goes to the backup folder), and uninstalls its Brewfile apps. `./setup.sh --uninstall macos` puts each System Setting it changed back to macOS's default, and the Dock's apps back to how they were before `./setup.sh macos_settings`. Kept: your SSH keys and `config.local`, Claude Code itself, zsh as the login shell, apps you installed by hand, Spotlight's `⌘ Space` while Raycast is installed, and Ghostty when you run the uninstall from Ghostty (remove it from Terminal). Extras from [optional/](optional/README.md) say how to remove them in their own guide.
+
 ## Linux server
 
 `server/setup.sh` gives a server a light version of the shell: this repo's zsh config with Oh My Zsh, plus `vim`, `tmux`, `fzf`, `zoxide`, `ripgrep` and `btop` from the system's package manager. No Homebrew, Neovim, lazygit or prompt theme (the prompt is `user@host:folder (branch)`). Debian/Ubuntu, Fedora or Arch, as root or a user with sudo.
@@ -33,7 +37,7 @@ Log in again afterwards. Safe to re-run.
 
 - [ ] Optional steps: all four at once with `./setup.sh --optional`, or one at a time:
   - [ ] `./setup.sh claude_code` installs Claude Code; then sign in (`claude`)
-  - [ ] `./setup.sh macos_settings` sets System Settings (key repeat, trackpad, dark mode, Dock, Finder; list in `macos/setup.sh`), then log out and back in
+  - [ ] `./setup.sh macos_settings` sets System Settings (key repeat, trackpad, dark mode, Dock, Finder, screenshots to the clipboard; list in `macos/setup.sh`), then log out and back in
   - [ ] `./setup.sh permissions` opens each pane for Karabiner, Raycast and Amphetamine; switch them on there. Karabiner test: tap Caps Lock alone and focus moves to the next window
   - [ ] `./setup.sh hammerspoon` installs Hammerspoon for the `Option+Space` Dock ring, links it and asks for Accessibility; then press `Option+Space`
 - [ ] Work through [optional/](optional/README.md), step by step: Raycast (`⌘ Space`, hotkeys, `term` alias, File Actions), Rust, Bun, Node, apps, VS Code extensions
@@ -54,9 +58,9 @@ Log in again afterwards. Safe to re-run.
 | `karabiner/` | Caps Lock / Right ⌘ = Hyper | `~/.config/karabiner` |
 | `hammerspoon/` | Hammerspoon: `Option+Space` or a three-finger trackpad tap or click shows the Dock in a ring at the pointer; point and click (how to use: top of `ring_dock.lua`). Optional | `~/.hammerspoon`, by `./setup.sh hammerspoon` |
 | `vscode/` | VS Code settings + keybindings | `~/Library/Application Support/Code/User` |
-| `macos/` | macOS System Settings (keyboard, trackpad, look, Dock, Finder) and the permissions walk-through | `defaults write`, run by `./setup.sh macos_settings` / `permissions` |
+| `macos/` | macOS System Settings (keyboard, trackpad, look, Dock, Finder, screenshots to the clipboard) and the permissions walk-through | `defaults write`, run by `./setup.sh macos_settings` / `permissions` |
 | `claude/` | Claude Code status line, sounds, and mods in `claude/mods/`: `helper-desk` (subagent band + `/helper-desk` panel), `cache-clock` (countdown before the prompt cache goes cold, `/cache-clock`), `compact-at` (auto-compact at 256k, `/compact-at 150k` to change). Edit a mod and it reloads when the turn ends | `~/.claude/statusline-command.sh`, `~/.claude/sound.sh` + `statusLine`, `hooks` and `env.CLAUDE_CODE_PLUGIN_DIRS` in `~/.claude/settings.json`, all by `claude/setup.sh` |
-| `setup/` | The shared parts of `setup.sh`: helpers and commands (`lib.sh`), Homebrew and the Brewfile (`homebrew.sh`), `--check` (`check.sh`). Each tool's own part is its folder's `setup.sh` | — |
+| `setup/` | The shared parts of `setup.sh`: helpers and commands (`lib.sh`), Homebrew and the Brewfile (`homebrew.sh`), `--check` (`check.sh`), `--uninstall` (`uninstall.sh`). Each tool's own part is its folder's `setup.sh` | — |
 | `Brewfile` | CLI tools, apps and fonts the configs need (extras: [optional/](optional/README.md)) | `brew bundle` |
 
 Everything is a symlink, so editing the live config edits this repo. Commit and push to back it up. Files that get replaced are moved to `~/.settings-backup/<timestamp>/` first. Machine-specific or secret settings go in `~/.zshrc.local` and `~/.gitconfig.local`, which are loaded automatically and never committed. When an app says "add this to `~/.zshrc`" (or `~/.zprofile`), that works too: zsh reads its config from the repo, but the repo's files also load those two when they exist. Move a line into the repo only if you want it on every Mac.
@@ -80,5 +84,5 @@ Put only this Mac's changes in these files. Restart the tool to apply them; Ghos
 
 - One folder per tool. Nothing goes straight into `.zshrc`.
 - XDG paths (`~/.config/<tool>`) over dotfiles in `$HOME`.
-- New tool: add it to the `Brewfile`, give its folder a `setup.sh` (its `LINKS+=(...)`, and `<tool>_link` / `<tool>_check` if it needs more), add the folder to `TOOLS` in `setup.sh`, and add a row above. If no config needs it, give it a guide folder in [optional/](optional/README.md) instead.
+- New tool: add it to the `Brewfile`, give its folder a `setup.sh` (its `LINKS+=(...)`, `<tool>_uninstall` for what it installs beyond links, and `<tool>_link` / `<tool>_check` if it needs more), add the folder to `TOOLS` in `setup.sh`, and add a row above. If no config needs it, give it a guide folder in [optional/](optional/README.md) instead.
 - After editing a config, run `./setup.sh --check`. Its header also says how to test `setup.sh` itself.

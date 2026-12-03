@@ -1,0 +1,22 @@
+# A full ./setup.sh on GitHub's fresh macOS machine, then ./setup.sh --check (configs, shellcheck,
+# mods' tests, and that the Mac matches the repo). Runs on every push to main and pull request;
+# free for a public repo. Run it by hand: Actions tab → Fresh Mac → Run workflow.
+name: Fresh Mac
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  setup:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - run: cp -R "$GITHUB_WORKSPACE" ~/dotfiles # where setup.sh expects the repo
+      - run: ~/dotfiles/setup.sh
+        env:
+          SHELL: /bin/zsh # skips the default-shell step: chsh would wait for a password
+      - run: ~/dotfiles/setup.sh --check

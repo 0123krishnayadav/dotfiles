@@ -17,3 +17,9 @@ nvim_starts() {
     if vim.v.errmsg ~= '' then io.stderr:write(vim.v.errmsg) vim.cmd('cq') end
     vim.cmd('qa!') end, 2000)"
 }
+
+nvim_uninstall() {
+  rm -rf "$HOME/.local/share/nvim" "$HOME/.local/state/nvim" "$HOME/.cache/nvim" &&
+    ok "removed Neovim's plugins, state and cache"
+  brew_remove --formula neovim tree-sitter-cli
+}

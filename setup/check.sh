@@ -18,6 +18,14 @@ setup_syntax() { # bash -n names the file and line itself
   return $status
 }
 
+shellcheck_clean() {
+  command -v shellcheck >/dev/null || {
+    echo "shellcheck isn't installed (fix: ./setup.sh brew_bundle)"
+    return 1
+  }
+  (cd "$REPO" && git ls-files -z '*.sh' | xargs -0 shellcheck -s bash -S info -f gcc)
+}
+
 json_syntax() { # jq doesn't name the file, so add it
   local f out status=0
   for f in $(git -C "$REPO" ls-files '*.json'); do out=$(jq empty "$REPO/$f" 2>&1) || {
@@ -42,6 +50,7 @@ check() {
   bold "Syntax"
   t "setup.sh and each tool's setup.sh" setup_syntax
   t "JSON files" json_syntax
+  t "shellcheck" shellcheck_clean
 
   bold "Each tool"
   for tool in "${TOOLS[@]}"; do

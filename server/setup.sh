@@ -30,18 +30,18 @@ warn() { printf '    \033[33m!\033[0m %s\n' "$*"; }
 packages() {
   local pm p
   if command -v apt-get >/dev/null; then
-    pm="apt-get install -y -qq"
+    pm=(apt-get install -y -qq)
     DEBIAN_FRONTEND=noninteractive $SUDO apt-get update -qq || return 1
   elif command -v dnf >/dev/null; then
-    pm="dnf install -y -q"
+    pm=(dnf install -y -q)
   elif command -v pacman >/dev/null; then
-    pm="pacman -S --needed --noconfirm"
+    pm=(pacman -S --needed --noconfirm)
   else
     warn "no apt, dnf or pacman: install these yourself, then re-run: ${PACKAGES[*]}"
     return 1
   fi
   for p in "${PACKAGES[@]}"; do
-    if DEBIAN_FRONTEND=noninteractive $SUDO $pm "$p" >/dev/null 2>&1; then ok "$p"
+    if DEBIAN_FRONTEND=noninteractive $SUDO "${pm[@]}" "$p" >/dev/null 2>&1; then ok "$p"
     elif [[ $p == glow ]]; then glow_release
     else warn "$p isn't available here, skipped"; fi
   done

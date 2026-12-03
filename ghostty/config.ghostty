@@ -5,7 +5,7 @@
 font-family = JetBrainsMono Nerd Font Mono
 font-size = 14
 
-# Closing the last window quits Ghostty, and it never reopens old windows
+# Closing the last window quits Ghostty; opening it again brings back the windows you had
 quit-after-last-window-closed = true
 window-save-state = always
 

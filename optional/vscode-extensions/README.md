@@ -13,3 +13,5 @@
 2. **Claude Code:** install the CLI first (`./setup.sh claude_code`); running `claude` in VS Code's terminal then installs the extension. If it's missing: `code --install-extension anthropic.claude-code`.
 
 **Check:** `code --list-extensions`.
+
+**Uninstall:** `code --uninstall-extension pkief.material-icon-theme --uninstall-extension rust-lang.rust-analyzer` (and `anthropic.claude-code`).

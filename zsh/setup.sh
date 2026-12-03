@@ -48,3 +48,9 @@ zsh_starts() {
   rm -f "$log"
   return $status
 }
+
+zsh_uninstall() {
+  [[ -d "$HOME/.oh-my-zsh" ]] && backup "$HOME/.oh-my-zsh"
+  brew_remove --formula oh-my-posh zoxide fzf
+  warn "zsh stays the login shell, with macOS's plain defaults from the next tab"
+}

@@ -13,3 +13,5 @@
 **Check:** `bun --version`.
 
 Bun runs JavaScript on its own. Neovim and Raycast File Actions need [Node](../node/README.md), not Bun.
+
+**Uninstall:** `brew uninstall bun && rm -rf ~/.bun`.
