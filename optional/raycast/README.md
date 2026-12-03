@@ -14,7 +14,7 @@
 
    | Hotkey | Opens |
    |---|---|
-   | `Hyper B` | Brave ([Apps](../apps/README.md)) |
+   | `Hyper B` (or `Hyper G`) | Brave ([Apps](../apps/README.md)) |
    | `Hyper T` | Ghostty |
    | `Hyper V` | VS Code |
 
