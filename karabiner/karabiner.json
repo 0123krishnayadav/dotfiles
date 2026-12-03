@@ -4,7 +4,7 @@
       "complex_modifications": {
         "rules": [
           {
-            "description": "Caps Lock to Hyper (Cmd+Opt+Ctrl+Shift), Right Command to Hyper for B/T/V/F/S only; tap either alone = Cmd+` (next window)",
+            "description": "Caps Lock to Hyper (Cmd+Opt+Ctrl+Shift), Right Command to Hyper for B/T/V/F/S/C/G only; tap either alone = Cmd+` (next window)",
             "manipulators": [
               {
                 "from": {
@@ -159,6 +159,28 @@
                 "to": [
                   {
                     "key_code": "s",
+                    "modifiers": [
+                      "left_command",
+                      "left_control",
+                      "left_option",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "from": {
+                  "key_code": "g",
+                  "modifiers": {
+                    "mandatory": [
+                      "right_command"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "g",
                     "modifiers": [
                       "left_command",
                       "left_control",
