@@ -7,3 +7,6 @@ ringDock.start()
 
 screenshotClip = require("screenshot_clip") -- global, so it isn't garbage-collected
 screenshotClip.start()
+
+appKeys = require("app_keys") -- global, so it isn't garbage-collected
+appKeys.start()

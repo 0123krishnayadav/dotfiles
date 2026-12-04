@@ -8,6 +8,7 @@ hammerspoon() {
   local state
   if [[ -d /Applications/Hammerspoon.app ]]; then ok "already installed"; else brew install --cask hammerspoon || return 1; fi
   link "$REPO/hammerspoon" "$HOME/.hammerspoon" || return 1
+  hammerspoon_local
   state=$(hammerspoon_restart) || return 1
   if [[ "$state" != true ]]; then
     ask_permission Hammerspoon "com.apple.preference.security?Privacy_Accessibility" "Accessibility: turn on Hammerspoon"
@@ -17,7 +18,25 @@ hammerspoon() {
     warn "Accessibility is still off for Hammerspoon: switch it on, then run ./setup.sh hammerspoon again"
     return 1
   fi
-  ok "Option+Space or a three-finger tap or click shows the Dock ring"
+  ok "Option+Space or a three-finger tap or click shows the Dock ring; Hyper B/F/T/V open apps"
+}
+
+# This Mac's own settings, outside the repo: made once, never overwritten
+hammerspoon_local() {
+  local f="$HOME/.config/hammerspoon/local.lua"
+  if [[ -f "$f" ]]; then ok "~/.config/hammerspoon/local.lua already there"; return; fi
+  mkdir -p "$(dirname "$f")" && cat >"$f" <<'LUA'
+-- This Mac's Hammerspoon settings (not in the dotfiles repo). After editing: menu bar icon → Reload Config.
+return {
+  -- Hyper + letter → app, on top of hammerspoon/app_keys.lua. false turns a letter off.
+  apps = {
+    -- M = "Mail",
+    -- B = "Safari",
+    -- V = false,
+  },
+}
+LUA
+  ok "made ~/.config/hammerspoon/local.lua for this Mac's own app hotkeys"
 }
 
 # (Re)start Hammerspoon so it loads ~/.hammerspoon, and print whether it has Accessibility
@@ -70,4 +89,5 @@ hammerspoon_uninstall() {
   pgrep -xq Hammerspoon && osascript -e 'quit app "Hammerspoon"' >/dev/null
   unlink_restore "$REPO/hammerspoon" "$HOME/.hammerspoon"
   brew_remove --cask hammerspoon
+  if [[ -f "$HOME/.config/hammerspoon/local.lua" ]]; then ok "kept ~/.config/hammerspoon/local.lua (this Mac's own settings)"; fi
 }
