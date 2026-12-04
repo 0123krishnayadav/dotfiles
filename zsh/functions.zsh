@@ -12,3 +12,6 @@ killport() {
 # Grey suggestions (zsh-autosuggestions): never suggest `cd ...` from history.
 # Use `z` instead - it works from any folder.
 ZSH_AUTOSUGGEST_HISTORY_IGNORE='cd|cd *'
+
+# glow (Markdown viewer) wraps at 80 columns: use the window's whole width instead
+glow() { command glow -w "$COLUMNS" "$@"; }

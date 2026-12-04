@@ -17,7 +17,7 @@ Everything is one rule in `karabiner.json` (`profiles` → `complex_modification
 
 **Right ⌘ + a new letter** (only the letters listed above work): add this to `manipulators`, next to the `f` one, with your letter in both `key_code`s (here `m`):
 
-```json
+```js
 {
   "from": { "key_code": "m", "modifiers": { "mandatory": ["right_command"] } },
   "to": [{ "key_code": "m", "modifiers": ["left_command", "left_control", "left_option", "left_shift"] }],
@@ -29,7 +29,7 @@ Then add the letter to the rule's `description`.
 
 **A letter that acts as another** (like G = B): both `from`s, Right ⌘ and Hyper, with the other letter in `to` (here K = B):
 
-```json
+```js
 {
   "from": { "key_code": "k", "modifiers": { "mandatory": ["right_command"] } },
   "to": [{ "key_code": "b", "modifiers": ["left_command", "left_control", "left_option", "left_shift"] }],
