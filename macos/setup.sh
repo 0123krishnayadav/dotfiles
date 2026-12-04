@@ -58,15 +58,20 @@ macos_settings() {
   defaults write com.apple.dock persistent-apps -array "${tiles[@]}"
   ok "Dock: auto-hide, on the left, ${#tiles[@]} apps, no recent apps"
 
-  # Finder: list view, and searching searches the current folder (not the whole Mac)
+  # Finder: list view, searching searches the current folder (not the whole Mac), and new
+  # windows open your home folder
   defaults write com.apple.finder FXPreferredViewStyle -string Nlsv
   defaults write com.apple.finder FXDefaultSearchScope -string SCcf
-  ok "Finder: list view, search the current folder"
+  defaults write com.apple.finder NewWindowTarget -string PfHm
+  ok "Finder: list view, search the current folder, new windows open your home folder"
 
-  # Screenshots (⌘⇧3, ⌘⇧4, ⌘⇧5) go to the clipboard, never a file; paste with ⌘V
-  defaults write com.apple.screencapture target -string clipboard
-  defaults write com.apple.screencapture target-screenshot -string clipboard
-  ok "screenshots: to the clipboard, no files"
+  # Screenshots (⌘⇧3, ⌘⇧4, ⌘⇧5) are saved to ~/Documents/Screenshot. macOS can't also put them on
+  # the clipboard: Hammerspoon (hammerspoon/screenshot_clip.lua) copies each new one there.
+  # No floating thumbnail: macOS only writes the file once it's gone, ~5 s later
+  mkdir -p "$HOME/Documents/Screenshot"
+  defaults write com.apple.screencapture location -string "$HOME/Documents/Screenshot"
+  defaults write com.apple.screencapture show-thumbnail -bool false
+  ok "screenshots: saved to ~/Documents/Screenshot, and copied to the clipboard by Hammerspoon"
 
   # Apply what can be applied now: restart the Dock and Finder, reload keyboard shortcuts
   killall Dock Finder 2>/dev/null
@@ -112,8 +117,9 @@ macos_uninstall() {
   fi
   defaults delete com.apple.finder FXPreferredViewStyle 2>/dev/null
   defaults delete com.apple.finder FXDefaultSearchScope 2>/dev/null
-  defaults delete com.apple.screencapture target 2>/dev/null
-  defaults delete com.apple.screencapture target-screenshot 2>/dev/null
+  defaults delete com.apple.finder NewWindowTarget 2>/dev/null
+  defaults delete com.apple.screencapture location 2>/dev/null
+  defaults delete com.apple.screencapture show-thumbnail 2>/dev/null
   killall Dock Finder 2>/dev/null
   /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null
   ok "System Settings back to macOS's defaults (screenshots: Desktop)"

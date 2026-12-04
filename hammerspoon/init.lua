@@ -4,3 +4,6 @@ hs.autoLaunch(true) -- open at login
 
 ringDock = require("ring_dock") -- global, so it isn't garbage-collected
 ringDock.start()
+
+screenshotClip = require("screenshot_clip") -- global, so it isn't garbage-collected
+screenshotClip.start()

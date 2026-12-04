@@ -17,6 +17,7 @@
    | `Hyper B` (or `Hyper G`) | Brave ([Apps](../apps/README.md)) |
    | `Hyper T` | Ghostty |
    | `Hyper V` | VS Code |
+   | `Hyper F` | Finder (new windows open your home folder) |
 
    Hyper = Caps Lock, or Right ⌘ with the letters listed in `karabiner/karabiner.json`. Tapping either alone sends ⌘` (next window). New Right ⌘ Hyper letter: add it to the Right Command rules in `karabiner/karabiner.json`.
 6. **`term` alias:** Settings → Extensions → Applications → Ghostty → Alias → type `term`. Typing `term` in Raycast now shows Ghostty first.

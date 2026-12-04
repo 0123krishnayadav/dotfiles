@@ -37,7 +37,7 @@ Log in again afterwards. Safe to re-run.
 
 - [ ] Optional steps: all four at once with `./setup.sh --optional`, or one at a time:
   - [ ] `./setup.sh claude_code` installs Claude Code; then sign in (`claude`)
-  - [ ] `./setup.sh macos_settings` sets System Settings (key repeat, trackpad, dark mode, Dock, Finder, screenshots to the clipboard; list in `macos/setup.sh`), then log out and back in
+  - [ ] `./setup.sh macos_settings` sets System Settings (key repeat, trackpad, dark mode, Dock, Finder, screenshots to ~/Documents/Screenshot + clipboard; list in `macos/setup.sh`), then log out and back in
   - [ ] `./setup.sh permissions` opens each pane for Karabiner, Raycast and Amphetamine; switch them on there. Karabiner test: tap Caps Lock alone and focus moves to the next window
   - [ ] `./setup.sh hammerspoon` installs Hammerspoon for the `Option+Space` Dock ring, links it and asks for Accessibility; then press `Option+Space`
 - [ ] Work through [optional/](optional/README.md), step by step: Raycast (`⌘ Space`, hotkeys, `term` alias, File Actions), Rust, Bun, Node, apps, VS Code extensions
@@ -59,7 +59,7 @@ Log in again afterwards. Safe to re-run.
 | `karabiner/` | Caps Lock / Right ⌘ = Hyper | `~/.config/karabiner` |
 | `hammerspoon/` | Hammerspoon: `Option+Space` or a three-finger trackpad tap or click shows the Dock in a ring at the pointer; point and click (how to use: top of `ring_dock.lua`). Optional | `~/.hammerspoon`, by `./setup.sh hammerspoon` |
 | `vscode/` | VS Code settings + keybindings | `~/Library/Application Support/Code/User` |
-| `macos/` | macOS System Settings (keyboard, trackpad, look, Dock, Finder, screenshots to the clipboard) and the permissions walk-through | `defaults write`, run by `./setup.sh macos_settings` / `permissions` |
+| `macos/` | macOS System Settings (keyboard, trackpad, look, Dock, Finder, screenshots to ~/Documents/Screenshot + clipboard) and the permissions walk-through | `defaults write`, run by `./setup.sh macos_settings` / `permissions` |
 | `claude/` | Claude Code status line, sounds, and mods in `claude/mods/`: `helper-desk` (subagent band + `/helper-desk` panel), `cache-clock` (countdown before the prompt cache goes cold, `/cache-clock`), `compact-at` (auto-compact at 256k, `/compact-at 150k` to change). Edit a mod and it reloads when the turn ends | `~/.claude/statusline-command.sh`, `~/.claude/sound.sh` + `statusLine`, `hooks` and `env.CLAUDE_CODE_PLUGIN_DIRS` in `~/.claude/settings.json`, all by `claude/setup.sh` |
 | `setup/` | The shared parts of `setup.sh`: helpers and commands (`lib.sh`), Homebrew and the Brewfile (`homebrew.sh`), `--check` (`check.sh`), `--uninstall` (`uninstall.sh`). Each tool's own part is its folder's `setup.sh` | — |
 | `test/` | `Dockerfile`: the full shell setup (Brewfile formulas, Oh My Zsh, links, Neovim) on Ubuntu with Homebrew, to try the shell without a new Mac. How to run it: its header | — |
