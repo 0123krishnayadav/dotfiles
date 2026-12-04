@@ -40,7 +40,7 @@ Log in again afterwards. Safe to re-run.
   - [ ] `./setup.sh macos_settings` sets System Settings (key repeat, trackpad, dark mode, Dock, Finder, screenshots to ~/Documents/Screenshot + clipboard; list in `macos/setup.sh`), then log out and back in
   - [ ] `./setup.sh permissions` opens each pane for Karabiner, Raycast and Amphetamine; switch them on there. Karabiner test: tap Caps Lock alone and focus moves to the next window
   - [ ] `./setup.sh hammerspoon` installs Hammerspoon for the `Option+Space` Dock ring and Hyper app hotkeys, links it and asks for Accessibility; then press `Option+Space`
-- [ ] Work through [optional/](optional/README.md), step by step: Raycast (`⌘ Space`, hotkeys, `term` alias, File Actions), Rust, Bun, Node, apps, VS Code extensions
+- [ ] Work through [optional/](optional/README.md), step by step: Raycast (`⌘ Space`, `term` alias, File Actions), Rust, Bun, Node, apps, VS Code extensions
 - [ ] `./setup.sh --check` passes, and `:checkhealth` in Neovim is clean (with Node installed)
 - [ ] If VS Code's terminal shows boxes instead of icons: `xattr -d com.apple.quarantine ~/Library/Fonts/*Nerd*; killall fontd`, then restart VS Code
 
@@ -81,6 +81,7 @@ These optional files stay in your home directory, outside this repo:
 | Ghostty | `~/.ghostty` |
 | lazygit | `~/.lazygit.yml` (merged after the shared config in new shells) |
 | SSH | `~/.ssh/config.local`: all hosts, IPs and users (loaded first because SSH's first value wins) |
+| Hammerspoon | `~/.config/hammerspoon/local.lua`: app hotkeys to add, change or turn off (made by `./setup.sh hammerspoon`; menu bar icon → Reload Config) |
 
 Put only this Mac's changes in these files. Restart the tool to apply them; Ghostty also supports `Cmd+Shift+,`. Apps using plain JSON (VS Code, Karabiner) have no equivalent include hook.
 

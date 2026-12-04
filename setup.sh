@@ -56,7 +56,7 @@ OPTIONAL_STEPS=(
   claude_code "Claude Code"
   macos_settings "macOS settings"
   permissions "Permissions (only you can switch these on)"
-  hammerspoon "Hammerspoon (Option+Space Dock ring)"
+  hammerspoon "Hammerspoon (Dock ring, app hotkeys, screenshots to clipboard)"
 )
 
 run "$@"
