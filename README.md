@@ -50,6 +50,7 @@ Log in again afterwards. Safe to re-run.
 |---|---|---|
 | `zsh/` | zsh + Oh My Zsh: aliases, key bindings, functions, Oh My Posh prompt | `~/.config/zsh` (via `ZDOTDIR` in `~/.zshenv`) |
 | `ghostty/` | Ghostty, the terminal: font, window size, Option as Alt | `~/.config/ghostty` |
+| `herdr/` | Herdr (run `herdr` in Ghostty): panes and tabs that keep running after you close the window, with tmux's keys: `Ctrl+B` then `%` side by side, `"` stacked, arrows to move, `c` new tab, `d` detach | `~/.config/herdr/config.toml` |
 | `nvim/` | Neovim with [LazyVim](https://github.com/LazyVim/LazyVim): extras in `lazyvim.json`, plugins pinned in `lazy-lock.json`, VS Code's default dark theme in `colors/` (colors from `theme/`) | `~/.config/nvim` |
 | `git/` | git config + global ignore, delta as pager | `~/.config/git` |
 | `lazygit/` | lazygit with side-by-side delta diffs | `~/.config/lazygit` |

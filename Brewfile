@@ -9,7 +9,7 @@ brew "fd"                   # better find
 brew "ripgrep"              # better grep: rg (Neovim search uses it too)
 brew "bat"                  # better cat (cat alias)
 brew "lazygit"              # git UI in the terminal (run `lazygit` in a repo)
-brew "tmux"                 # terminal sessions that keep running after you close the window
+brew "herdr"                # terminal workspaces that keep running after you close the window, tmux keys (config: herdr/)
 brew "glow"                 # md viewer
 brew "btop"                 # what's using CPU, memory, disk and network (also on servers: server/setup.sh)
 brew "git-delta"            # nicer diffs: side by side in git diff and lazygit
