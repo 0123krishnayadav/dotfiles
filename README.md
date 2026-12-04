@@ -46,6 +46,8 @@ Log in again afterwards. Safe to re-run.
 
 ## What's inside
 
+To change a tool's settings, read its folder's `guide.md`: which file holds what, how to apply a change, and where this Mac's own settings go.
+
 | Folder | Tool | Installed to |
 |---|---|---|
 | `zsh/` | zsh + Oh My Zsh: aliases, key bindings, functions, Oh My Posh prompt | `~/.config/zsh` (via `ZDOTDIR` in `~/.zshenv`) |

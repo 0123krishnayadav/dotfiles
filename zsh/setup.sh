@@ -31,8 +31,8 @@ zsh_check() {
 
 zsh_syntax() { # zsh -n names the file and line itself
   local f status=0
-  # Not prompt.omp.json (oh-my-posh's; the JSON check covers it) or this bash file
-  for f in $(git -C "$REPO" ls-files 'zsh/*' ':!*.json' ':!zsh/setup.sh'); do zsh -n "$REPO/$f" || status=1; done
+  # Not prompt.omp.json (oh-my-posh's; the JSON check covers it), guide.md or this bash file
+  for f in $(git -C "$REPO" ls-files 'zsh/*' ':!*.json' ':!*.md' ':!zsh/setup.sh'); do zsh -n "$REPO/$f" || status=1; done
   return $status
 }
 
