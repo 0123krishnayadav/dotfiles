@@ -16,5 +16,10 @@ unset b
 # ~/.local/bin (Claude Code, etc.) and Rust if installed (optional/rust) go first
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 
+# Default editor (git commit, crontab -e, ...): Neovim, or vim where it isn't installed (a server).
+# Here, not in .zshenv: nvim is only on PATH once Homebrew's shellenv above has run.
+if (( $+commands[nvim] )); then export EDITOR="nvim"; else export EDITOR="vim"; fi
+export VISUAL="$EDITOR"
+
 # Lines apps add when they say "add this to ~/.zprofile" (zsh reads ~/.config/zsh/.zprofile instead)
 [[ -f $HOME/.zprofile && ! $HOME/.zprofile -ef $ZDOTDIR/.zprofile ]] && source "$HOME/.zprofile"
