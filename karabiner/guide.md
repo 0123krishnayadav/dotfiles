@@ -2,10 +2,52 @@
 
 `~/.config/karabiner` is linked to this folder. `karabiner.json` turns Caps Lock, and Right ⌘ with some letters, into Hyper (⌘⌥⌃⇧). Tapping either alone sends ⌘` (next window). What Hyper + a letter does is set in Hammerspoon ([hammerspoon/guide.md](../hammerspoon/guide.md)).
 
-**Caps Lock + any letter** is Hyper already: nothing to change here.
+Everything is one rule in `karabiner.json` (`profiles` → `complex_modifications` → `rules` → `manipulators`), a list of key changes. The first one that matches a key press wins.
 
-**Right ⌘ + a new letter:** copy the rule for `f` (`"key_code": "f"` under `right_command`) in `karabiner.json`, change the letter in both places, and add it to the rule's description.
+| Manipulator | Does |
+|---|---|
+| `caps_lock` | Caps Lock held = Hyper, alone = ⌘` |
+| `right_command` | Right ⌘ alone = ⌘`, held = Right ⌘ |
+| `b`, `t`, `v`, `f`, `s` with `right_command` | Right ⌘ + that letter = Hyper + the letter |
+| `g` with `right_command`, and `g` with all four | Right ⌘ + G and Hyper G = Hyper B |
 
-**Apply:** Karabiner reloads `karabiner.json` as soon as it's saved. Changes made in the Karabiner app are saved into this file too.
+## Add a key
 
-**Check:** Karabiner-EventViewer shows what each key sends.
+**Caps Lock + a letter:** nothing to do here, every letter is Hyper already. Give it an action in Hammerspoon.
+
+**Right ⌘ + a new letter** (only the letters listed above work): add this to `manipulators`, next to the `f` one, with your letter in both `key_code`s (here `m`):
+
+```json
+{
+  "from": { "key_code": "m", "modifiers": { "mandatory": ["right_command"] } },
+  "to": [{ "key_code": "m", "modifiers": ["left_command", "left_control", "left_option", "left_shift"] }],
+  "type": "basic"
+},
+```
+
+Then add the letter to the rule's `description`.
+
+**A letter that acts as another** (like G = B): both `from`s, Right ⌘ and Hyper, with the other letter in `to` (here K = B):
+
+```json
+{
+  "from": { "key_code": "k", "modifiers": { "mandatory": ["right_command"] } },
+  "to": [{ "key_code": "b", "modifiers": ["left_command", "left_control", "left_option", "left_shift"] }],
+  "type": "basic"
+},
+{
+  "from": { "key_code": "k", "modifiers": { "mandatory": ["command", "control", "option", "shift"] } },
+  "to": [{ "key_code": "b", "modifiers": ["left_command", "left_control", "left_option", "left_shift"] }],
+  "type": "basic"
+},
+```
+
+**Any other change** (swap two keys, a function key): Karabiner-Elements → Settings → Simple Modifications. It saves into `karabiner.json`, so commit it like any edit.
+
+Key names (`key_code`): Karabiner-EventViewer shows the name of each key you press.
+
+## Apply and check
+
+**Apply:** Karabiner reloads `karabiner.json` as soon as it's saved. A typo makes it ignore the file: Karabiner-Elements → Log shows why.
+
+**Check:** `./setup.sh --check` (the JSON parses), then press the keys in Karabiner-EventViewer: Hyper shows as `left_command`, `left_control`, `left_option`, `left_shift` plus the letter.
