@@ -8,7 +8,8 @@ Everything is one rule in `karabiner.json` (`profiles` → `complex_modification
 |---|---|
 | `caps_lock` | Caps Lock held = Hyper, alone = ⌘` |
 | `right_command` | Right ⌘ alone = ⌘`, held = Right ⌘ |
-| `b`, `t`, `v`, `f`, `s` with `right_command` | Right ⌘ + that letter = Hyper + the letter |
+| `b`, `t`, `v`, `f` with `right_command` | Right ⌘ + that letter = Hyper + the letter (the app keys in `hammerspoon/app_keys.lua`) |
+| `s` with `right_command` | The same, for an app key set on one Mac only (`~/.config/hammerspoon/local.lua`). Not `c`: Right ⌘ + C stays Copy |
 | `g` with `right_command`, and `g` with all four | Right ⌘ + G and Hyper G = Hyper B |
 
 ## Add a key

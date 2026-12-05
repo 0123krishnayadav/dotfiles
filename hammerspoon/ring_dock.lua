@@ -80,7 +80,7 @@ end
 
 -- The Dock's items, as the Dock shows them (separators and minimized windows left out)
 function M.items()
-  local dock = hs.application.get("com.apple.dock")
+  local dock = hs.application.applicationsForBundleID("com.apple.dock")[1] -- not .get: see windows()
   local list
   for _, el in ipairs(dock and hs.axuielement.applicationElement(dock):attributeValue("AXChildren") or {}) do
     if el:attributeValue("AXRole") == "AXList" then list = el end

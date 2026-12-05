@@ -4,7 +4,7 @@
       "complex_modifications": {
         "rules": [
           {
-            "description": "Caps Lock to Hyper (Cmd+Opt+Ctrl+Shift), Right Command to Hyper for B/T/V/F/S/C/G only; Hyper G = Hyper B (browser); tap either alone = Cmd+` (next window)",
+            "description": "Caps Lock to Hyper (Cmd+Opt+Ctrl+Shift), Right Command to Hyper for B/T/V/F/G, and S for an app key set on one Mac (~/.config/hammerspoon/local.lua); Hyper G = Hyper B (browser); tap either alone = Cmd+` (next window)",
             "manipulators": [
               {
                 "from": {

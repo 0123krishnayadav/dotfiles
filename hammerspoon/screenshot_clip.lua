@@ -6,6 +6,9 @@ local M = {}
 local DIR = os.getenv("HOME") .. "/Documents/Screenshot"
 
 function M.start()
+  -- Made here too, in case Hammerspoon is set up before ./setup.sh macos_settings: a watcher on a
+  -- missing folder never fires
+  if not hs.fs.attributes(DIR) then hs.fs.mkdir(DIR) end
   M.watcher = hs.pathwatcher.new(DIR, function(paths)
     for _, p in ipairs(paths) do
       local name = p:match("[^/]+$")

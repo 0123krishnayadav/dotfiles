@@ -24,7 +24,7 @@ My macOS setup: shell, editor, terminal, keyboard and app config, plus `setup.sh
 
 ## Linux server
 
-`server/setup.sh` gives a server a light version of the shell: this repo's zsh config with Oh My Zsh, plus `vim`, `tmux`, `fzf`, `zoxide`, `ripgrep` and `btop` from the system's package manager. No Homebrew, Neovim, lazygit or prompt theme (the prompt is `user@host:folder (branch)`). Debian/Ubuntu, Fedora or Arch, as root or a user with sudo.
+`server/setup.sh` gives a server a light version of the shell: this repo's zsh config with Oh My Zsh, plus `vim`, `tmux`, `fzf`, `zoxide`, `ripgrep`, `btop`, `jq` and `glow` from the system's package manager (glow from its GitHub release, checksum-checked, where the distro has none). No Homebrew, Neovim, lazygit or prompt theme (the prompt is `user@host:folder (branch)`). Debian/Ubuntu, Fedora or Arch, as root or a user with sudo.
 
 ```bash
 git clone https://github.com/0123krishnayadav/dotfiles.git ~/dotfiles

@@ -21,7 +21,7 @@ claude_link() {
 }
 
 # Our keys in ~/.claude/settings.json (Claude Code owns the file, so it isn't linked).
-# With --check, json_set only reports.
+# With --check, json_set only reports: fails at the first one missing.
 claude_settings() {
   local settings="$HOME/.claude/settings.json" mods
   # Status line
@@ -39,7 +39,7 @@ claude_settings() {
 claude_check() {
   t "Claude Code status line" claude_statusline_renders
   t "Claude Code mods (validate and tests)" claude_mods_validate
-  claude_settings
+  t "~/.claude/settings.json has the status line, sounds and mods" claude_settings
 }
 
 claude_statusline_renders() {

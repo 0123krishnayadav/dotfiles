@@ -31,7 +31,7 @@ packages() {
   local pm p
   if command -v apt-get >/dev/null; then
     pm=(apt-get install -y -qq)
-    DEBIAN_FRONTEND=noninteractive $SUDO apt-get update -qq || return 1
+    $SUDO apt-get update -qq || return 1
   elif command -v dnf >/dev/null; then
     pm=(dnf install -y -q)
   elif command -v pacman >/dev/null; then
@@ -41,7 +41,8 @@ packages() {
     return 1
   fi
   for p in "${PACKAGES[@]}"; do
-    if DEBIAN_FRONTEND=noninteractive $SUDO "${pm[@]}" "$p" >/dev/null 2>&1; then ok "$p"
+    # env, not VAR=x before sudo: sudo drops it, and a package's question would wait unseen
+    if $SUDO env DEBIAN_FRONTEND=noninteractive "${pm[@]}" "$p" >/dev/null 2>&1; then ok "$p"
     elif [[ $p == glow ]]; then glow_release
     else warn "$p isn't available here, skipped"; fi
   done

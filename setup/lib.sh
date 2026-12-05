@@ -50,7 +50,7 @@ links() {
 }
 
 # json_set FILE JQ_FILTER [--arg NAME VALUE ...]: apply the filter unless it changes nothing.
-# With --check, only report.
+# With --check, only report: fail, saying what's missing.
 json_set() {
   local file="$1" filter="$2"
   shift 2
@@ -59,8 +59,8 @@ json_set() {
     return
   fi
   if ((CHECK)); then
-    bad "$(tilde "$file") is missing settings (./setup.sh --link)"
-    return
+    echo "$(tilde "$file") is missing settings (fix: ./setup.sh --link)"
+    return 1
   fi
   if [[ -f "$file" ]]; then backup "$file" cp; else mkdir -p "$(dirname "$file")" && echo '{}' >"$file"; fi
   if jq "$@" "$filter" "$file" >"$file.tmp" && mv "$file.tmp" "$file"; then
