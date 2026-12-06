@@ -22,6 +22,8 @@ return {
 }
 ```
 
+**The app's name** is its file name without `.app`: `ls /Applications /System/Applications` (Apple's own apps are in the second, e.g. `S = "System Settings"`). Not the name in the menu bar: VS Code shows "Code", but its file is `Visual Studio Code.app`.
+
 Every letter in either file works with Caps Lock and Right ⌘, so Right ⌘ + that letter is no longer ⌘ + it (left ⌘ is untouched).
 
 Caps Lock is turned into Right Control (`hidutil`) while Hammerspoon runs, and back to Caps Lock when it quits. Caps Lock + a key with no app does nothing; Right ⌘ + it is plain ⌘ (Right ⌘ + C = Copy). In password fields macOS hides keys from Hammerspoon, so there Caps Lock is plain Control.
