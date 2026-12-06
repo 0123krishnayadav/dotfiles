@@ -35,11 +35,10 @@ Log in again afterwards. Safe to re-run.
 
 ## After setup.sh
 
-- [ ] Optional steps: all four at once with `./setup.sh --optional`, or one at a time:
+- [ ] Optional steps: all three at once with `./setup.sh --optional`, or one at a time:
   - [ ] `./setup.sh claude_code` installs Claude Code; then sign in (`claude`)
   - [ ] `./setup.sh macos_settings` sets System Settings (key repeat, trackpad, dark mode, Dock, Finder, screenshots to ~/Documents/Screenshot + clipboard; list in `macos/setup.sh`), then log out and back in
-  - [ ] `./setup.sh permissions` opens each pane for Karabiner, Raycast and Amphetamine; switch them on there. Karabiner test: tap Caps Lock alone and focus moves to the next window
-  - [ ] `./setup.sh hammerspoon` installs Hammerspoon for the `Option+Space` Dock ring and Hyper app hotkeys, links it and asks for Accessibility; then press `Option+Space`
+  - [ ] `./setup.sh permissions` opens each pane for Raycast, Amphetamine and Hammerspoon; switch them on there. Hammerspoon test: tap Caps Lock alone and focus moves to the next window
 - [ ] Work through [optional/](optional/README.md), step by step: Raycast (`⌘ Space`, `term` alias, File Actions), Rust, Bun, Node, apps, VS Code extensions
 - [ ] `./setup.sh --check` passes, and `:checkhealth` in Neovim is clean (with Node installed)
 - [ ] If VS Code's terminal shows boxes instead of icons: `xattr -d com.apple.quarantine ~/Library/Fonts/*Nerd*; killall fontd`, then restart VS Code
@@ -58,8 +57,8 @@ To change a tool's settings, read its folder's `guide.md`: which file holds what
 | `lazygit/` | lazygit with side-by-side delta diffs | `~/.config/lazygit` |
 | `theme/` | VS Code's dark theme for Neovim, lazygit and its delta diffs (through bat's theme cache): every color once in `palette.lua`. After changing one, `nvim -l ~/.config/theme/build.lua` rewrites the other tools' files | `~/.config/theme`, `~/.config/bat/themes/dark2026.tmTheme` |
 | `ssh/` | SSH defaults only (no hosts, no keys) | `~/.ssh/config` |
-| `karabiner/` | Caps Lock / Right ⌘ = Hyper | `~/.config/karabiner` |
-| `hammerspoon/` | Hammerspoon: `Option+Space` or a three-finger trackpad tap or click shows the Dock in a ring at the pointer; point and click (how to use: top of `ring_dock.lua`). Hyper B/F/T/V open Brave, Finder, Ghostty, VS Code (`app_keys.lua`; per Mac: `~/.config/hammerspoon/local.lua`). Optional | `~/.hammerspoon`, by `./setup.sh hammerspoon` |
+| `karabiner/` | Not installed: the old Caps Lock / Right ⌘ = Hyper config, kept in case (Hammerspoon does this now) | — |
+| `hammerspoon/` | Hammerspoon: `Option+Space` or a three-finger trackpad tap or click shows the Dock in a ring at the pointer; point and click (how to use: top of `ring_dock.lua`). Caps Lock (or Right ⌘) + B/F/T/V open Brave, Finder, Ghostty, VS Code; Caps Lock or Right ⌘ tapped alone = ⌘` (next window) (`app_keys.lua`; per Mac: `~/.config/hammerspoon/local.lua`). Needs `./setup.sh permissions` once | `~/.hammerspoon` |
 | `vscode/` | VS Code settings + keybindings | `~/Library/Application Support/Code/User` |
 | `macos/` | macOS System Settings (keyboard, trackpad, look, Dock, Finder, screenshots to ~/Documents/Screenshot + clipboard) and the permissions walk-through | `defaults write`, run by `./setup.sh macos_settings` / `permissions` |
 | `claude/` | Claude Code status line, sounds, and mods in `claude/mods/`: `helper-desk` (subagent band + `/helper-desk` panel), `cache-clock` (countdown before the prompt cache goes cold, `/cache-clock`), `compact-at` (auto-compact at 256k, `/compact-at 150k` to change). Edit a mod and it reloads when the turn ends | `~/.claude/statusline-command.sh`, `~/.claude/sound.sh` + `statusLine`, `hooks` and `env.CLAUDE_CODE_PLUGIN_DIRS` in `~/.claude/settings.json`, all by `claude/setup.sh` |
@@ -81,9 +80,9 @@ These optional files stay in your home directory, outside this repo:
 | Ghostty | `~/.ghostty` |
 | lazygit | `~/.lazygit.yml` (merged after the shared config in new shells) |
 | SSH | `~/.ssh/config.local`: all hosts, IPs and users (loaded first because SSH's first value wins) |
-| Hammerspoon | `~/.config/hammerspoon/local.lua`: app hotkeys to add, change or turn off (made by `./setup.sh hammerspoon`; menu bar icon → Reload Config) |
+| Hammerspoon | `~/.config/hammerspoon/local.lua`: app hotkeys to add, change or turn off (made by `./setup.sh`; menu bar icon → Reload Config) |
 
-Put only this Mac's changes in these files. Restart the tool to apply them; Ghostty also supports `Cmd+Shift+,`. Apps using plain JSON (VS Code, Karabiner) have no equivalent include hook.
+Put only this Mac's changes in these files. Restart the tool to apply them; Ghostty also supports `Cmd+Shift+,`. Apps using plain JSON (VS Code) have no equivalent include hook.
 
 ## Conventions
 

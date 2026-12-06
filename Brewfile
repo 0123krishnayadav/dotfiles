@@ -23,5 +23,5 @@ cask "font-jetbrains-mono-nerd-font" # font with icons for VS Code and Ghostty (
 # Apps
 cask "ghostty"               # terminal (config: ghostty/)
 cask "raycast"               # launcher (⌘ Space)
-cask "karabiner-elements"    # Caps Lock / Right Cmd = Hyper key
+cask "hammerspoon"           # Caps Lock / Right ⌘ app keys, Dock ring (config: hammerspoon/)
 cask "visual-studio-code"

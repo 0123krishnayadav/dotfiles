@@ -1,5 +1,7 @@
 # Karabiner (Hyper key)
 
+**Not installed anymore:** Hammerspoon does this now ([hammerspoon/app_keys.lua](../hammerspoon/app_keys.lua)). The config stays here in case you go back: add `karabiner` to `TOOLS` in `setup.sh` and `cask "karabiner-elements"` to the Brewfile, then turn off the Caps Lock and Right ⌘ part of `app_keys.lua`.
+
 `~/.config/karabiner` is linked to this folder. `karabiner.json` turns Caps Lock, and Right ⌘ with some letters, into Hyper (⌘⌥⌃⇧). Tapping either alone sends ⌘` (next window). What Hyper + a letter does is set in Hammerspoon ([hammerspoon/guide.md](../hammerspoon/guide.md)).
 
 Everything is one rule in `karabiner.json` (`profiles` → `complex_modifications` → `rules` → `manipulators`), a list of key changes. The first one that matches a key press wins.

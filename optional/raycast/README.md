@@ -2,7 +2,7 @@
 
 [← Optional](../README.md)
 
-`setup.sh` installs Raycast (Brewfile). Its settings live in Raycast's own encrypted database, not in this repo, so they're set by hand. App hotkeys (Hyper B/F/T/V) are in Hammerspoon now: `hammerspoon/app_keys.lua`.
+`setup.sh` installs Raycast (Brewfile). Its settings live in Raycast's own encrypted database, not in this repo, so they're set by hand. App hotkeys (Caps Lock + B/F/T/V) are in Hammerspoon now: `hammerspoon/app_keys.lua`.
 
 **Leaving a Mac?** Export first: Raycast → Settings → Advanced → Export, and keep the file out of git.
 
@@ -19,7 +19,7 @@
    ```
 
    (or Raycast → Import Extension). Then in Settings → Extensions → File Actions, set its hotkey to `Opt Cmd O` (acts on the Finder selection) and its Terminal App to Ghostty.
-7. **Leave Hammerspoon's keys alone:** `Option+Space` (Dock ring) and Hyper + an app letter. A Raycast hotkey on one of them wins and Hammerspoon's doesn't fire; clear it in Settings → Extensions.
+7. **Leave Hammerspoon's keys alone:** `Option+Space` (Dock ring). A Raycast hotkey on it wins and Hammerspoon's doesn't fire; clear it in Settings → Extensions.
 
 **Check:** `⌘ Space` opens Raycast, typing `term` lists Ghostty first, and `Opt Cmd O` on a file in Finder opens File Actions.
 

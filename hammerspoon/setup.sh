@@ -1,24 +1,29 @@
-# Hammerspoon: sourced by ../setup.sh. Optional: ./setup.sh hammerspoon
+# Hammerspoon (Caps Lock / Right ⌘ app keys, Dock ring): sourced by ../setup.sh
+
+LINKS+=(hammerspoon .hammerspoon)
 
 HS=/Applications/Hammerspoon.app/Contents/Frameworks/hs/hs # its command line; on PATH only with the brew cask
 
-# Hammerspoon and its Option+Space Dock ring (hammerspoon/): install it, link ~/.hammerspoon,
-# open it, and ask for Accessibility (only you can switch that on)
-hammerspoon() {
+hammerspoon_link() { hammerspoon_local; }
+
+# Open Hammerspoon and ask for Accessibility (only you can switch that on). Part of
+# ./setup.sh permissions: a full run doesn't open it, it would wait on that click.
+hammerspoon_permission() {
   local state
-  if [[ -d /Applications/Hammerspoon.app ]]; then ok "already installed"; else brew install --cask hammerspoon || return 1; fi
-  link "$REPO/hammerspoon" "$HOME/.hammerspoon" || return 1
-  hammerspoon_local
+  if [[ ! -d /Applications/Hammerspoon.app ]]; then
+    ok "Hammerspoon isn't installed, skipped"
+    return
+  fi
   state=$(hammerspoon_restart) || return 1
   if [[ "$state" != true ]]; then
     ask_permission Hammerspoon "com.apple.preference.security?Privacy_Accessibility" "Accessibility: turn on Hammerspoon"
     state=$(hammerspoon_restart) || return 1 # it only sees the permission after a restart
   fi
   if [[ "$state" != true ]]; then
-    warn "Accessibility is still off for Hammerspoon: switch it on, then run ./setup.sh hammerspoon again"
+    warn "Accessibility is still off for Hammerspoon: switch it on, then run ./setup.sh permissions again"
     return 1
   fi
-  ok "Option+Space or a three-finger tap or click shows the Dock ring; Hyper B/F/T/V open apps"
+  ok "Hammerspoon is on: Caps Lock + B/F/T/V open apps; Option+Space or a three-finger tap or click shows the Dock ring"
 }
 
 # This Mac's own settings, outside the repo: made once, never overwritten
@@ -28,7 +33,7 @@ hammerspoon_local() {
   mkdir -p "$(dirname "$f")" && cat >"$f" <<'LUA'
 -- This Mac's Hammerspoon settings (not in the dotfiles repo). After editing: menu bar icon → Reload Config.
 return {
-  -- Hyper + letter → app, on top of hammerspoon/app_keys.lua. false turns a letter off.
+  -- Caps Lock + letter → app, on top of hammerspoon/app_keys.lua. false turns a letter off.
   apps = {
     -- M = "Mail",
     -- B = "Safari",
@@ -87,7 +92,6 @@ hammerspoon_config() {
 
 hammerspoon_uninstall() {
   pgrep -xq Hammerspoon && osascript -e 'quit app "Hammerspoon"' >/dev/null
-  unlink_restore "$REPO/hammerspoon" "$HOME/.hammerspoon"
   brew_remove --cask hammerspoon
   if [[ -f "$HOME/.config/hammerspoon/local.lua" ]]; then ok "kept ~/.config/hammerspoon/local.lua (this Mac's own settings)"; fi
 }

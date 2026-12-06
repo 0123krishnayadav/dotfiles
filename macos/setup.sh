@@ -130,11 +130,9 @@ macos_uninstall() {
 # app (it shows up in the list once it has run) and the pane, then waits for Enter.
 permissions() {
   local sec="com.apple.preference.security"
-  ask_permission Karabiner-Elements com.apple.LoginItems-Settings.extension \
-    "Login Items & Extensions → Driver Extensions: turn on Karabiner"
-  ask_permission Karabiner-Elements "$sec?Privacy_ListenEvent" "Input Monitoring: turn on the Karabiner items"
   ask_permission Raycast "$sec?Privacy_Accessibility" "Accessibility: turn on Raycast"
   ask_permission Amphetamine "$sec?Privacy_Accessibility" "Accessibility: turn on Amphetamine"
+  hammerspoon_permission # in hammerspoon/setup.sh: it also restarts Hammerspoon to load it
 }
 
 # ask_permission APP PANE WHAT: skipped when the app isn't installed
