@@ -10,3 +10,4 @@ screenshotClip.start()
 
 appKeys = require("app_keys") -- global, so it isn't garbage-collected
 appKeys.start()
+require("even_windows").start() -- Caps Lock + =: fit other windows beside the focused one (beta)
