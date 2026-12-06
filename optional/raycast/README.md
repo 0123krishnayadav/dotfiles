@@ -2,7 +2,7 @@
 
 [← Optional](../README.md)
 
-`setup.sh` installs Raycast (Brewfile). Its settings live in Raycast's own encrypted database, not in this repo, so they're set by hand. App hotkeys (Caps Lock + B/F/T/V) are in Hammerspoon now: `hammerspoon/app_keys.lua`.
+`setup.sh` installs Raycast (Brewfile). Its settings live in Raycast's own encrypted database, not in this repo, so they're set by hand. App hotkeys (Caps Lock + B/F/T/V) are in Hammerspoon now: `hammerspoon/apps.lua`.
 
 **Leaving a Mac?** Export first: Raycast → Settings → Advanced → Export, and keep the file out of git.
 

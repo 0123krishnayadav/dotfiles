@@ -1,36 +1,24 @@
 -- App hotkeys: Caps Lock + a letter opens an app or brings it to the front; pressed again while
--- it's in front, it hides the app and goes back to the one before. Right ⌘ does the same, only
--- with the letters in RIGHT_CMD. Tapping either key alone sends ⌘` (next window).
--- Caps Lock + any other key sends Hyper (⌘⌥⌃⇧) + that key.
+-- it's in front, it hides the app and goes back to the one before. Right ⌘ does the same (so
+-- Right ⌘ + an app's letter isn't ⌘ + that letter). Tapping either key alone sends ⌘` (next window).
+-- Caps Lock + any other key does nothing; Right ⌘ + any other key is plain ⌘.
 -- Caps Lock is turned into Right Control (Macs have none) while Hammerspoon runs, and back when
 -- it quits. A modifier, not a plain key: every key event says whether it's held, so a missed
 -- key-up (password fields hide keys from Hammerspoon) can't leave it stuck down.
--- Per Mac: ~/.config/hammerspoon/local.lua (not in the repo; ./setup.sh makes it)
--- can add, change or turn off a letter. After editing: menu bar icon → Reload Config.
+-- The letters: apps.lua (every Mac), then ~/.config/hammerspoon/local.lua (this Mac, not in the
+-- repo; ./setup.sh makes it) adds, changes or turns off some. After editing: Reload Config.
 
 local M = {}
 
-local APPS = {
-  B = "Brave Browser", -- G too, unless local.lua sets G
-  F = "Finder", -- new windows open your home folder (macos/setup.sh)
-  T = "Ghostty",
-  V = "Visual Studio Code",
-}
-
--- Right ⌘ + these letters opens apps; any other letter stays plain ⌘ (Right ⌘ + C = Copy).
--- S is for an app set in local.lua on one Mac.
-local RIGHT_CMD = { B = true, F = true, G = true, S = true, T = true, V = true }
-
 local TAP = 1 -- seconds: a key held longer than this and let go isn't a tap
 
-local LOCAL = os.getenv("HOME") .. "/.config/hammerspoon/local.lua"
+local CONFIGS = { hs.configdir .. "/apps.lua", os.getenv("HOME") .. "/.config/hammerspoon/local.lua" }
 
 local types = hs.eventtap.event.types
 local CAPS, RCMD = hs.keycodes.map.rightctrl, hs.keycodes.map.rightcmd
 local CAPS_DOWN = hs.eventtap.event.rawFlagMasks.deviceRightControl
 local RCMD_DOWN = hs.eventtap.event.rawFlagMasks.deviceRightCommand
 local AUTOREPEAT = hs.eventtap.event.properties.keyboardEventAutorepeat
-local HYPER = { cmd = true, alt = true, ctrl = true, shift = true }
 
 -- HID usage codes: 0x39 Caps Lock, 0xE4 Right Control
 local CAPS_TO_RCTRL = '{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x700000039,"HIDKeyboardModifierMappingDst":0x7000000E4}]}'
@@ -40,12 +28,12 @@ local function hidutil(mapping)
   hs.execute("/usr/bin/hidutil property --set '" .. mapping .. "' >/dev/null")
 end
 
--- The local file returns { apps = { X = "App name", B = false } }; false turns a letter off
-local function localApps()
-  if not hs.fs.attributes(LOCAL) then return {} end
-  local ok, cfg = pcall(dofile, LOCAL)
+-- Each file returns { apps = { X = "App name", B = false } }; false turns a letter off
+local function configApps(path)
+  if not hs.fs.attributes(path) then return {} end
+  local ok, cfg = pcall(dofile, path)
   if not ok or type(cfg) ~= "table" or (cfg.apps ~= nil and type(cfg.apps) ~= "table") then
-    hs.alert.show("~/.config/hammerspoon/local.lua has an error: menu bar icon → Console")
+    hs.alert.show(path .. " has an error: menu bar icon → Console")
     print(cfg)
     return {}
   end
@@ -74,11 +62,11 @@ end
 
 function M.start()
   local apps = {}
-  for k, v in pairs(APPS) do apps[k] = v end
-  for k, v in pairs(localApps()) do
-    if type(k) == "string" then apps[k:upper()] = v end
+  for _, path in ipairs(CONFIGS) do
+    for k, v in pairs(configApps(path)) do
+      if type(k) == "string" then apps[k:upper()] = v end
+    end
   end
-  if apps.G == nil then apps.G = apps.B end
 
   -- For telling a tap: nil, or the key held down: { at = when, used = another key or click came with it }
   local caps, rcmd
@@ -123,14 +111,10 @@ function M.start()
     local app = name and apps[name:upper()]
     local first = down and e:getProperty(AUTOREPEAT) == 0
     if raw & CAPS_DOWN ~= 0 then
-      if app then
-        if first then later(toggle, app) end
-        return true
-      end
-      e:setFlags(HYPER)
-      return false
+      if app and first then later(toggle, app) end
+      return true -- a key with no app does nothing
     end
-    if raw & RCMD_DOWN ~= 0 and app and RIGHT_CMD[name:upper()] then
+    if raw & RCMD_DOWN ~= 0 and app then
       local f = e:getFlags()
       if f.cmd and not (f.alt or f.ctrl or f.shift) then
         if first then later(toggle, app) end

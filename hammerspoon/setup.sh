@@ -33,7 +33,7 @@ hammerspoon_local() {
   mkdir -p "$(dirname "$f")" && cat >"$f" <<'LUA'
 -- This Mac's Hammerspoon settings (not in the dotfiles repo). After editing: menu bar icon → Reload Config.
 return {
-  -- Caps Lock + letter → app, on top of hammerspoon/app_keys.lua. false turns a letter off.
+  -- Caps Lock or Right ⌘ + letter → app, on top of hammerspoon/apps.lua. false turns a letter off.
   apps = {
     -- M = "Mail",
     -- B = "Safari",

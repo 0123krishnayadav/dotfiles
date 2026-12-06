@@ -5,12 +5,12 @@
 | Part | File | Does |
 |---|---|---|
 | Dock ring | `ring_dock.lua` | `Option+Space` or a three-finger tap or click shows the Dock in a ring (how to use: top of the file) |
-| App hotkeys | `app_keys.lua` | Caps Lock (or Right ⌘) + a letter opens an app; again hides it. Caps Lock or Right ⌘ tapped alone = ⌘` (next window) |
+| App hotkeys | `app_keys.lua`, letters in `apps.lua` | Caps Lock (or Right ⌘) + a letter opens an app; again hides it. Caps Lock or Right ⌘ tapped alone = ⌘` (next window) |
 | Screenshot to clipboard | `screenshot_clip.lua` | Copies each new screenshot in `~/Documents/Screenshot` to the clipboard |
 
-**Add an app hotkey on every Mac:** add a line to `APPS` in `app_keys.lua`, with the app's name as in `/Applications` without `.app` (`M = "Mail"`).
+**Add an app hotkey on every Mac:** add a line to `apps.lua`, with the app's name as in `/Applications` without `.app` (`M = "Mail"`).
 
-**This Mac only (not committed):** `~/.config/hammerspoon/local.lua` (made by `./setup.sh`) adds, changes or turns off letters:
+**This Mac only (not committed):** `~/.config/hammerspoon/local.lua` (made by `./setup.sh`), same shape, adds, changes or turns off letters:
 
 ```lua
 return {
@@ -22,9 +22,9 @@ return {
 }
 ```
 
-**Right ⌘ too:** add the letter to `RIGHT_CMD` in `app_keys.lua`. Letters not in it stay plain ⌘ (Right ⌘ + C = Copy).
+Every letter in either file works with Caps Lock and Right ⌘, so Right ⌘ + that letter is no longer ⌘ + it (left ⌘ is untouched).
 
-Caps Lock is turned into Right Control (`hidutil`) while Hammerspoon runs, and back to Caps Lock when it quits. Caps Lock + a key with no app sends Hyper (⌘⌥⌃⇧) + that key. In password fields macOS hides keys from Hammerspoon, so there Caps Lock is plain Control.
+Caps Lock is turned into Right Control (`hidutil`) while Hammerspoon runs, and back to Caps Lock when it quits. Caps Lock + a key with no app does nothing; Right ⌘ + it is plain ⌘ (Right ⌘ + C = Copy). In password fields macOS hides keys from Hammerspoon, so there Caps Lock is plain Control.
 
 **Apply:** menu bar icon → Reload Config. If the Dock ring's trackpad gesture stops working, quit and reopen Hammerspoon instead.
 
