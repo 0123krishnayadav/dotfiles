@@ -41,11 +41,17 @@ local function configApps(path)
 end
 
 local function toggle(app)
-  -- Already in front: hide it, which goes back to the app before. Matched on the .app file
-  -- name, since some apps' names differ from it (Visual Studio Code is "Code")
+  -- Already in front: hide it and go back to the app behind. Matched on the .app file name,
+  -- since some apps' names differ from it (Visual Studio Code is "Code")
   local front = hs.application.frontmostApplication()
   local path = front and front:path() or ""
   if path:match("[^/]+$") == app .. ".app" then
+    -- Switch first: hidden on its own, Finder (it owns the desktop) stays the front app, and
+    -- the next press hid it again instead of opening it
+    for _, w in ipairs(hs.window.orderedWindows()) do
+      local a = w:application()
+      if a and a:pid() ~= front:pid() then a:activate() break end
+    end
     front:hide()
   else
     hs.application.launchOrFocus(app)
