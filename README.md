@@ -39,7 +39,7 @@ Log in again afterwards. Safe to re-run.
   - [ ] `./setup.sh claude_code` installs Claude Code; then sign in (`claude`)
   - [ ] `./setup.sh macos_settings` sets System Settings (key repeat, trackpad, dark mode, Dock, Finder, screenshots to ~/Documents/Screenshot + clipboard; list in `macos/setup.sh`), then log out and back in
   - [ ] `./setup.sh permissions` opens each pane for Raycast, Amphetamine and Hammerspoon; switch them on there. Hammerspoon test: tap Caps Lock alone and focus moves to the next window
-- [ ] Work through [optional/](optional/README.md), step by step: Raycast (`⌘ Space`, `term` alias, File Actions), Rust, Bun, Node, apps, VS Code extensions
+- [ ] Work through [optional/](optional/README.md), step by step: Raycast (`⌘ Space`, `ter` alias, window aliases, File Actions), Rust, Bun, Node, apps, VS Code extensions
 - [ ] `./setup.sh --check` passes, and `:checkhealth` in Neovim is clean (with Node installed)
 - [ ] If VS Code's terminal shows boxes instead of icons: `xattr -d com.apple.quarantine ~/Library/Fonts/*Nerd*; killall fontd`, then restart VS Code
 

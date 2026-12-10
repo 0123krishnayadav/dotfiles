@@ -10,4 +10,5 @@ screenshotClip.start()
 
 appKeys = require("app_keys") -- global, so it isn't garbage-collected
 appKeys.start()
+require("side_width") -- sideWidth("left", 40), for Raycast's l/r script commands
 require("even_windows").start() -- Caps Lock + =: fit other windows beside the focused one (beta)

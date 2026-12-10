@@ -4,7 +4,7 @@ What `setup.sh` doesn't do: tools no config in this repo needs, and settings you
 
 | # | Guide | What it sets up | Needs |
 |---|---|---|---|
-| 1 | [Raycast](raycast/README.md) | `⌘ Space`, the `term` alias, File Actions | [Node](node/README.md) for File Actions |
+| 1 | [Raycast](raycast/README.md) | `⌘ Space`, the `ter` alias, window aliases, File Actions | [Node](node/README.md) for File Actions |
 | 2 | [Rust](rust/README.md) | rustup, cargo, Rust in Neovim | |
 | 3 | [Bun](bun/README.md) | Bun, a JavaScript runtime | |
 | 4 | [Node.js](node/README.md) | fnm + Node LTS, Neovim's language tools | |
