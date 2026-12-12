@@ -40,12 +40,22 @@ local function configApps(path)
   return cfg.apps or {}
 end
 
+-- In front with no window on screen (last one closed or minimized, as browsers do) counts as not
+-- in front: the first press hid an app you couldn't see and it took a second press to open it
+local function showing(a)
+  for _, w in ipairs(a:visibleWindows()) do
+    if w:isStandard() then return true end
+  end
+  return false
+end
+
 local function toggle(app)
   -- Already in front: hide it and go back to the app behind. Matched on the .app file name,
   -- since some apps' names differ from it (Visual Studio Code is "Code")
   local front = hs.application.frontmostApplication()
   local path = front and front:path() or ""
-  if path:match("[^/]+$") == app .. ".app" then
+  -- Windows asked for only here: asking an app over Accessibility can be slow
+  if path:match("[^/]+$") == app .. ".app" and showing(front) then
     -- Switch first: hidden on its own, Finder (it owns the desktop) stays the front app, and
     -- the next press hid it again instead of opening it
     for _, w in ipairs(hs.window.orderedWindows()) do

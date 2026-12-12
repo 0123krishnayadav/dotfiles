@@ -5,7 +5,7 @@
 | Part | File | Does |
 |---|---|---|
 | Dock ring | `ring_dock.lua` | `Option+Space` or a three-finger tap or click shows the Dock in a ring (how to use: top of the file) |
-| App hotkeys | `app_keys.lua`, letters in `apps.lua` | Caps Lock (or Right ⌘) + a letter opens an app; again hides it. Caps Lock or Right ⌘ tapped alone = ⌘` (next window) |
+| App hotkeys | `app_keys.lua`, letters in `apps.lua` | Caps Lock (or Right ⌘) + a letter opens an app (a new window if it has none showing); again hides it. Caps Lock or Right ⌘ tapped alone = ⌘` (next window) |
 | Window width for Raycast | `side_width.lua` | `sideWidth("left", 40)`: the focused window full height at 40% width; Raycast's `l 40` / `r 40` call it ([guide](../optional/raycast/README.md)) |
 | Screenshot to clipboard | `screenshot_clip.lua` | Copies each new screenshot in `~/Documents/Screenshot` to the clipboard |
 
