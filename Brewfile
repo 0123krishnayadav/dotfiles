@@ -16,6 +16,7 @@ brew "git-delta"            # nicer diffs: side by side in git diff and lazygit
 brew "oh-my-posh"           # prompt (theme set in zsh/prompt.zsh). Homebrew's own, not Oh My Posh's tap
 brew "shellcheck"           # finds bugs in the setup scripts (./setup.sh --check runs it)
 brew "jq"                   # JSON for setup.sh and the Claude Code status line (macOS 15+ also has /usr/bin/jq)
+brew "csvlens"              # CSV viewer in the terminal (run `csvlens file.csv`)
 
 # Fonts
 cask "font-jetbrains-mono-nerd-font" # font with icons for VS Code and Ghostty (vscode/settings.json, ghostty/)
