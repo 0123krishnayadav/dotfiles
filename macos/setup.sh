@@ -50,20 +50,28 @@ macos_settings() {
   defaults write com.apple.dock autohide -bool true
   defaults write com.apple.dock orientation -string left
   defaults write com.apple.dock show-recents -bool false
+  defaults write com.apple.dock minimize-to-application -bool true # Desktop & Dock → Minimize windows into application icon
+  defaults write com.apple.dock expose-group-apps -bool true       # Desktop & Dock → Mission Control → Group windows by application
   for app in /System/Applications/Apps.app "/Applications/Brave Browser.app" "/Applications/Visual Studio Code.app" \
     "/System/Applications/App Store.app" "/System/Applications/System Settings.app"; do
     [[ -d "$app" ]] && tiles+=("<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>file://${app// /%20}/</string><key>_CFURLStringType</key><integer>15</integer></dict></dict><key>tile-type</key><string>file-tile</string></dict>")
   done
   [[ -f "$DOCK_BEFORE" ]] || { mkdir -p "$(dirname "$DOCK_BEFORE")" && defaults export com.apple.dock "$DOCK_BEFORE"; }
   defaults write com.apple.dock persistent-apps -array "${tiles[@]}"
-  ok "Dock: auto-hide, on the left, ${#tiles[@]} apps, no recent apps"
+  ok "Dock: auto-hide, on the left, ${#tiles[@]} apps, no recent apps, minimize into the app's icon; Mission Control groups windows by app"
 
   # Finder: list view, searching searches the current folder (not the whole Mac), and new
   # windows open your home folder
   defaults write com.apple.finder FXPreferredViewStyle -string Nlsv
   defaults write com.apple.finder FXDefaultSearchScope -string SCcf
   defaults write com.apple.finder NewWindowTarget -string PfHm
-  ok "Finder: list view, search the current folder, new windows open your home folder"
+  defaults write com.apple.finder ShowPathbar -bool true                     # View → Show Path Bar
+  defaults write com.apple.finder _FXSortFoldersFirst -bool true             # Settings → Advanced → Keep folders on top: In windows
+  defaults write com.apple.finder _FXSortFoldersFirstOnDesktop -bool true    #   … and On Desktop
+  defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false # no warning when changing a file extension
+  defaults write com.apple.finder FXRemoveOldTrashItems -bool true           # remove items from the Trash after 30 days
+  defaults write com.apple.finder ShowRecentTags -bool false                 # Settings → Sidebar → Recent Tags off
+  ok "Finder: list view, path bar, folders on top, no Recent Tags in the sidebar, search the current folder, new windows open your home folder"
 
   # Screenshots (⌘⇧3, ⌘⇧4, ⌘⇧5) are saved to ~/Documents/Screenshot. macOS can't also put them on
   # the clipboard: Hammerspoon (hammerspoon/screenshot_clip.lua) copies each new one there.
@@ -108,16 +116,17 @@ macos_uninstall() {
     defaults delete NSGlobalDomain "$k" 2>/dev/null
   done
   defaults delete com.apple.WindowManager EnableTiledWindowMargins 2>/dev/null
-  for k in autohide orientation show-recents; do defaults delete com.apple.dock "$k" 2>/dev/null; done
+  for k in autohide orientation show-recents minimize-to-application expose-group-apps; do defaults delete com.apple.dock "$k" 2>/dev/null; done
   if [[ -f "$DOCK_BEFORE" ]] && defaults write com.apple.dock persistent-apps "$(plutil -extract persistent-apps xml1 -o - "$DOCK_BEFORE")"; then
     rm "$DOCK_BEFORE"
     ok "Dock apps put back as they were before ./setup.sh macos_settings"
   else
     ok "Dock apps kept (no copy from before ./setup.sh macos_settings)"
   fi
-  defaults delete com.apple.finder FXPreferredViewStyle 2>/dev/null
-  defaults delete com.apple.finder FXDefaultSearchScope 2>/dev/null
-  defaults delete com.apple.finder NewWindowTarget 2>/dev/null
+  for k in FXPreferredViewStyle FXDefaultSearchScope NewWindowTarget ShowPathbar _FXSortFoldersFirst \
+    _FXSortFoldersFirstOnDesktop FXEnableExtensionChangeWarning FXRemoveOldTrashItems ShowRecentTags; do
+    defaults delete com.apple.finder "$k" 2>/dev/null
+  done
   defaults delete com.apple.screencapture location 2>/dev/null
   defaults delete com.apple.screencapture show-thumbnail 2>/dev/null
   killall Dock Finder 2>/dev/null
