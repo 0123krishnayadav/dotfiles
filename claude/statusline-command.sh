@@ -4,9 +4,13 @@
 # Missing parts are skipped.
 input=$(cat)
 
+# Context % left counts against the compact-at mod's limit (its default), not
+# the full window: a 1M session compacts at 256k.
+COMPACT_AT=256000
+
 US=$'\x1f'
 IFS="$US" read -r model effort dir name context context_size five reset5 week reset7 < <(
-  echo "$input" | jq -r '
+  echo "$input" | jq -r --argjson compact_at "$COMPACT_AT" '
     def left: if . == null then "" else (100 - .) | round | tostring end;
     def window_size: if . == null then "" elif . >= 1000000 then "\((. / 1000000 * 10 | round) / 10)M" elif . >= 1000 then "\((. / 1000 | round))K" else tostring end;
     def until: if . == null or . <= now then "" else (. - now) / 60 | ceil as $m |
@@ -17,8 +21,16 @@ IFS="$US" read -r model effort dir name context context_size five reset5 week re
       .effort.level // "",
       .workspace.current_dir // .cwd // "",
       .session_name // "",
-      (.context_window.remaining_percentage // (if .context_window.used_percentage == null then null else 100 - .context_window.used_percentage end) | if . == null then "" else round | tostring end),
-      (.context_window.context_window_size | window_size),
+      # Count the tokens in context: the used_percentage field is not a share
+      # of context_window_size, so it cannot be rescaled to the compact limit.
+      (.context_window as $c
+        | ([$c.context_window_size // $compact_at, $compact_at] | min) as $limit
+        | if $c.current_usage != null then
+            ($c.current_usage | (.input_tokens // 0) + (.cache_creation_input_tokens // 0) + (.cache_read_input_tokens // 0)) as $used
+            | [100 - $used * 100 / $limit, 0] | max | round | tostring
+          elif $c.remaining_percentage != null then $c.remaining_percentage | round | tostring
+          else "" end),
+      ([.context_window.context_window_size // empty, $compact_at] | min | window_size),
       (.rate_limits.five_hour.used_percentage | left),
       (.rate_limits.five_hour.resets_at | until),
       (.rate_limits.seven_day.used_percentage | left),
