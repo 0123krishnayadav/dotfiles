@@ -32,10 +32,12 @@ macos_settings() {
     defaults write "$d" Dragging -bool true                 # Use trackpad for dragging
     defaults write "$d" DragLock -bool true                 # Dragging style: With Drag Lock
     defaults write "$d" TrackpadThreeFingerDrag -bool false #   (not Three Finger Drag)
+    defaults write "$d" FirstClickThreshold -int 0          # Click: Light (1 Medium, 2 Firm)
+    defaults write "$d" SecondClickThreshold -int 0         #   … and the Force Click press
   done
   defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 3 # Tap to click (what System Settings wrote)
   defaults write NSGlobalDomain com.apple.trackpad.scrolling -float 0.5882      # Scroll speed slider
-  ok "trackpad: tap to click, scrolling with inertia, dragging with Drag Lock"
+  ok "trackpad: light click, tap to click, scrolling with inertia, dragging with Drag Lock"
 
   # Appearance → Dark, Liquid Glass tinted 60%. Desktop & Dock → tiled windows without margins
   defaults write NSGlobalDomain AppleInterfaceStyle -string Dark
@@ -107,7 +109,8 @@ macos_uninstall() {
   hotkey 60 262144 true
   hotkey 61 786432 true
   for d in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothMultitouch.trackpad; do
-    for k in Clicking TrackpadScroll TrackpadMomentumScroll Dragging DragLock TrackpadThreeFingerDrag; do
+    for k in Clicking TrackpadScroll TrackpadMomentumScroll Dragging DragLock TrackpadThreeFingerDrag \
+      FirstClickThreshold SecondClickThreshold; do
       defaults delete "$d" "$k" 2>/dev/null
     done
   done
