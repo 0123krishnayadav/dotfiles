@@ -1,6 +1,6 @@
 # macOS System Settings
 
-`setup.sh` writes System Settings with `defaults write`: key repeat, trackpad, dark mode, Dock, Finder, screenshots. Nothing is linked. It only runs when asked: `./setup.sh macos_settings`.
+`setup.sh` writes System Settings with `defaults write`: key repeat, trackpad, dark mode, Dock, Finder, screenshots, and a login item (`~/Library/LaunchAgents/com.dotfiles.caffeinate.plist`) running `caffeinate -i` so the Mac never idle-sleeps while the lid is open. Nothing is linked. It only runs when asked: `./setup.sh macos_settings`.
 
 **Change a setting:** edit its line in `macos_settings()` in `setup.sh`, then also its line in `macos_uninstall()`, which puts each one back to macOS's default.
 

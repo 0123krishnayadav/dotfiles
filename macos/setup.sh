@@ -83,6 +83,23 @@ macos_settings() {
   defaults write com.apple.screencapture show-thumbnail -bool false
   ok "screenshots: saved to ~/Documents/Screenshot, and copied to the clipboard by Hammerspoon"
 
+  # Never idle-sleep (replaces Amphetamine): a login item runs `caffeinate -i` and launchd restarts it
+  # if it dies. Closing the lid still sleeps, and the display still turns off (and locks) when idle.
+  mkdir -p "$(dirname "$CAFFEINATE_PLIST")"
+  cat >"$CAFFEINATE_PLIST" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>$CAFFEINATE_LABEL</string>
+  <key>ProgramArguments</key><array><string>/usr/bin/caffeinate</string><string>-i</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+</dict></plist>
+PLIST
+  launchctl bootout "gui/$(id -u)/$CAFFEINATE_LABEL" 2>/dev/null
+  launchctl bootstrap "gui/$(id -u)" "$CAFFEINATE_PLIST"
+  ok "sleep: the Mac stays awake while the lid is open (caffeinate -i from login)"
+
   # Apply what can be applied now: restart the Dock and Finder, reload keyboard shortcuts
   killall Dock Finder 2>/dev/null
   /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null
@@ -96,6 +113,8 @@ hotkey() {
 }
 
 DOCK_BEFORE="$HOME/.settings-backup/dock-before-macos-settings.plist"
+CAFFEINATE_LABEL="com.dotfiles.caffeinate"
+CAFFEINATE_PLIST="$HOME/Library/LaunchAgents/$CAFFEINATE_LABEL.plist"
 
 macos_uninstall() {
   local d k
@@ -132,9 +151,11 @@ macos_uninstall() {
   done
   defaults delete com.apple.screencapture location 2>/dev/null
   defaults delete com.apple.screencapture show-thumbnail 2>/dev/null
+  launchctl bootout "gui/$(id -u)/$CAFFEINATE_LABEL" 2>/dev/null
+  rm -f "$CAFFEINATE_PLIST"
   killall Dock Finder 2>/dev/null
   /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null
-  ok "System Settings back to macOS's defaults (screenshots: Desktop)"
+  ok "System Settings back to macOS's defaults (screenshots: Desktop; idle sleep allowed again)"
   warn "log out and back in for key repeat, trackpad and light mode"
 }
 
@@ -143,7 +164,6 @@ macos_uninstall() {
 permissions() {
   local sec="com.apple.preference.security"
   ask_permission Raycast "$sec?Privacy_Accessibility" "Accessibility: turn on Raycast"
-  ask_permission Amphetamine "$sec?Privacy_Accessibility" "Accessibility: turn on Amphetamine"
   hammerspoon_permission # in hammerspoon/setup.sh: it also restarts Hammerspoon to load it
 }
 
