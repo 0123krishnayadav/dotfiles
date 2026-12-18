@@ -66,3 +66,8 @@ for f in "$HOME/.zshrc" "$HOME/.zshrc.local"; do
 done
 unset f
 
+
+# Keep ZDOTDIR for this shell but don't pass it on: installers (uv, bun, rustup, fnm, ...) append
+# to ${ZDOTDIR:-$HOME}/.zshrc, so with it exported they'd write into this repo instead of ~/.zshrc.
+# A new zsh still finds its config: it reads ~/.zshenv, which sets ZDOTDIR again.
+typeset +x ZDOTDIR

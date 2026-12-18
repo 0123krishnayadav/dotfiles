@@ -14,6 +14,8 @@
 
 **This Mac only (not committed):** `~/.zshrc.local` for this Mac's or secret settings, `~/.zshrc` / `~/.zprofile` for lines an app asks you to add. Both are loaded automatically.
 
+Installers write to `~/.zshrc` on their own: `ZDOTDIR` isn't exported to programs (end of `.zshrc`), so they don't touch this folder.
+
 **Apply:** `src` (reloads the shell), or open a new tab. PATH changes need a new tab.
 
 **Check:** `./setup.sh --check` (every file parses, and a new shell prints no errors).

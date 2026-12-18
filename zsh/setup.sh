@@ -27,6 +27,7 @@ default_shell() {
 zsh_check() {
   t "zsh files" zsh_syntax
   t "zsh starts without errors" zsh_starts
+  t "apps add lines to ~/.zshrc, not the repo's" zsh_zdotdir_private
 }
 
 zsh_syntax() { # zsh -n names the file and line itself
@@ -47,6 +48,16 @@ zsh_starts() {
   status=$?
   rm -f "$log"
   return $status
+}
+
+# ZDOTDIR must not reach programs started from a terminal: installers append to
+# ${ZDOTDIR:-$HOME}/.zshrc, which would be this repo's .zshrc.
+zsh_zdotdir_private() {
+  script -q /dev/null env -u ZDOTDIR zsh -il -c 'printenv ZDOTDIR >/dev/null || echo NOT_EXPORTED' \
+    </dev/null 2>/dev/null | grep -q NOT_EXPORTED || {
+    echo "a new terminal's zsh exports ZDOTDIR (see the end of zsh/.zshrc)"
+    return 1
+  }
 }
 
 zsh_uninstall() {
