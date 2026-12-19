@@ -6,7 +6,8 @@
 |---|---|
 | Status line | `statusline-command.sh` (applies right away) |
 | Sounds (when a turn ends, when it asks) | `hooks.json` (which sound), `sound.sh` (how it plays) |
-| Mods (`helper-desk`, `cache-clock`, `compact-at`) | `mods/<name>/` |
+| Mods (`helper-desk`, `cache-clock`) | `mods/<name>/` |
+| When it auto-compacts (256k) | `claude_settings` in `setup.sh`, or `/autocompact 150k` in a session |
 
 **Add a mod:** a new folder in `mods/`, then `./setup.sh --link` once so `settings.json` lists it.
 

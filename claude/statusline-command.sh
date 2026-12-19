@@ -4,9 +4,10 @@
 # Missing parts are skipped.
 input=$(cat)
 
-# Context % left counts against the compact-at mod's limit (its default), not
-# the full window: a 1M session compacts at 256k.
-COMPACT_AT=256000
+# Context % left counts against autoCompactWindow (set by setup.sh), not the
+# full window: a 1M session compacts at 256k.
+COMPACT_AT=$(jq -r '.autoCompactWindow | numbers' ~/.claude/settings.json 2>/dev/null)
+[[ "$COMPACT_AT" =~ ^[0-9]+$ ]] || COMPACT_AT=256000
 
 US=$'\x1f'
 IFS="$US" read -r model effort dir name context context_size five reset5 week reset7 < <(

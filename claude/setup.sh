@@ -30,6 +30,8 @@ claude_settings() {
   # Hooks from claude/hooks.json (sounds), merged per event so other hooks stay
   json_set "$settings" '.hooks = ((.hooks // {}) as $o | $o + ($h[0] | with_entries(.value = (($o[.key] // []) - .value) + .value)))' \
     --slurpfile h "$REPO/claude/hooks.json" || return 1
+  # Auto-compact at 256k, not near the full 1M window. Only a default: /autocompact's choice stays
+  json_set "$settings" '.autoCompactWindow //= 256000' || return 1
   # Mods: the folders in claude/mods/, separated by ':'
   mods=$(printf '%s:' "$REPO"/claude/mods/*/ | sed 's|/:|:|g')
   json_set "$settings" '.env.CLAUDE_CODE_PLUGIN_DIRS = $dirs' --arg dirs "${mods%:}"
@@ -39,7 +41,7 @@ claude_settings() {
 claude_check() {
   t "Claude Code status line" claude_statusline_renders
   t "Claude Code mods (validate and tests)" claude_mods_validate
-  t "~/.claude/settings.json has the status line, sounds and mods" claude_settings
+  t "~/.claude/settings.json has the status line, sounds, auto-compact window and mods" claude_settings
 }
 
 claude_statusline_renders() {
@@ -69,7 +71,7 @@ claude_mods_validate() {
 claude_uninstall() {
   local settings="$HOME/.claude/settings.json"
   [[ -f "$settings" ]] || return 0
-  json_set "$settings" 'del(.statusLine) | del(.env.CLAUDE_CODE_PLUGIN_DIRS)
+  json_set "$settings" 'del(.statusLine) | del(.autoCompactWindow) | del(.env.CLAUDE_CODE_PLUGIN_DIRS)
     | .hooks = ((.hooks // {}) | with_entries(.value -= ($h[0][.key] // [])) | with_entries(select(.value != [])))
     | if .hooks == {} then del(.hooks) else . end
     | if .env == {} then del(.env) else . end' \
