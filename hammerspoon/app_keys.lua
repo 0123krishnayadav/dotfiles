@@ -1,6 +1,8 @@
 -- App hotkeys: Caps Lock + a letter opens an app or brings it to the front; pressed again while
 -- it's in front, it hides the app and goes back to the one before. Right ⌘ does the same (so
 -- Right ⌘ + an app's letter isn't ⌘ + that letter). Tapping either key alone sends ⌘` (next window).
+-- Right ⌘ + Option pressed together and let go, with no other key, locks the screen (on the let go,
+-- so Right ⌘ + Option + a key is still ⌘⌥ + that key).
 -- Caps Lock + any other key does nothing; Right ⌘ + any other key is plain ⌘.
 -- Caps Lock is turned into Right Control (Macs have none) while Hammerspoon runs, and back when
 -- it quits. A modifier, not a plain key: every key event says whether it's held, so a missed
@@ -16,6 +18,7 @@ local CONFIGS = { hs.configdir .. "/apps.lua", os.getenv("HOME") .. "/.config/ha
 
 local types = hs.eventtap.event.types
 local CAPS, RCMD = hs.keycodes.map.rightctrl, hs.keycodes.map.rightcmd
+local ALT, RALT = hs.keycodes.map.alt, hs.keycodes.map.rightalt
 local CAPS_DOWN = hs.eventtap.event.rawFlagMasks.deviceRightControl
 local RCMD_DOWN = hs.eventtap.event.rawFlagMasks.deviceRightCommand
 local AUTOREPEAT = hs.eventtap.event.properties.keyboardEventAutorepeat
@@ -84,7 +87,8 @@ function M.start()
     end
   end
 
-  -- For telling a tap: nil, or the key held down: { at = when, used = another key or click came with it }
+  -- For telling a tap: nil, or the key held down: { at = when, used = another key or click came with it,
+  -- lock = Option came with it (Right ⌘ only) }
   local caps, rcmd
   local function tapped(k) return not k.used and hs.timer.secondsSinceEpoch() - k.at < TAP end
   local function used()
@@ -106,11 +110,15 @@ function M.start()
         end
       elseif code == RCMD then
         if raw & RCMD_DOWN ~= 0 then
-          rcmd = { at = hs.timer.secondsSinceEpoch() }
+          rcmd = { at = hs.timer.secondsSinceEpoch(), lock = e:getFlags().alt }
         else
-          if rcmd and tapped(rcmd) then later(nextWindow) end
+          if rcmd and rcmd.lock and not rcmd.used then later(hs.caffeinate.lockScreen)
+          elseif rcmd and tapped(rcmd) then later(nextWindow) end
           rcmd = nil
         end
+      elseif (code == ALT or code == RALT) and rcmd and not rcmd.used then
+        rcmd.lock = true
+        if caps then caps.used = true end
       else
         used()
       end
