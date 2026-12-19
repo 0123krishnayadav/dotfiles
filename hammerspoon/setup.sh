@@ -33,6 +33,9 @@ hammerspoon_local() {
   mkdir -p "$(dirname "$f")" && cat >"$f" <<'LUA'
 -- This Mac's Hammerspoon settings (not in the dotfiles repo). After editing: menu bar icon → Reload Config.
 return {
+  -- Every link opens in this browser (Hammerspoon becomes the default browser). profile: optional,
+  -- Chromium only, the last folder of "Profile Path" in chrome://version. Off while commented out.
+  -- browser = { app = "Google Chrome", profile = "Profile 1" },
   -- Caps Lock or Right ⌘ + letter → app, on top of hammerspoon/apps.lua. false turns a letter off.
   apps = {
     -- M = "Mail",
@@ -41,7 +44,7 @@ return {
   },
 }
 LUA
-  ok "made ~/.config/hammerspoon/local.lua for this Mac's own app hotkeys"
+  ok "made ~/.config/hammerspoon/local.lua for this Mac's own app hotkeys and browser"
 }
 
 # (Re)start Hammerspoon so it loads ~/.hammerspoon, and print whether it has Accessibility

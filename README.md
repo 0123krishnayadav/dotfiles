@@ -58,7 +58,7 @@ To change a tool's settings, read its folder's `guide.md`: which file holds what
 | `theme/` | VS Code's dark theme for Neovim, lazygit and its delta diffs (through bat's theme cache): every color once in `palette.lua`. After changing one, `nvim -l ~/.config/theme/build.lua` rewrites the other tools' files | `~/.config/theme`, `~/.config/bat/themes/dark2026.tmTheme` |
 | `ssh/` | SSH defaults only (no hosts, no keys) | `~/.ssh/config` |
 | `karabiner/` | Not installed: the old Caps Lock / Right ⌘ = Hyper config, kept in case (Hammerspoon does this now) | — |
-| `hammerspoon/` | Hammerspoon: `Option+Space` or a three-finger trackpad tap or click shows the Dock in a ring at the pointer; point and click (how to use: top of `ring_dock.lua`). Caps Lock (or Right ⌘) + B/F/T/V open Brave, Finder, Ghostty, VS Code; Caps Lock or Right ⌘ tapped alone = ⌘` (next window) (letters in `apps.lua`; per Mac: `~/.config/hammerspoon/local.lua`). Needs `./setup.sh permissions` once | `~/.hammerspoon` |
+| `hammerspoon/` | Hammerspoon: `Option+Space` or a three-finger trackpad tap or click shows the Dock in a ring at the pointer; point and click (how to use: top of `ring_dock.lua`). Caps Lock (or Right ⌘) + B/F/T/V open Brave, Finder, Ghostty, VS Code; Caps Lock or Right ⌘ tapped alone = ⌘` (next window) (letters in `apps.lua`; per Mac: `~/.config/hammerspoon/local.lua`). Optional default browser that opens every link in one browser and profile (`links.lua`, set in `local.lua`). Needs `./setup.sh permissions` once | `~/.hammerspoon` |
 | `vscode/` | VS Code settings + keybindings | `~/Library/Application Support/Code/User` |
 | `backup/` | `./backup/mac-backup.sh`: copies your home folder (not `~/Library`, caches, build output) to `/Volumes/T7/Mac Backup`, same layout as your home folder, merged with what's there (the Mac's files replace the drive's; files only on the drive stay). Not installed: run it from the repo | — |
 | `macos/` | macOS System Settings (keyboard, trackpad, look, Dock, Finder, screenshots to ~/Documents/Screenshot + clipboard, `caffeinate` login item) and the permissions walk-through | `defaults write`, run by `./setup.sh macos_settings` / `permissions` |
@@ -81,7 +81,7 @@ These optional files stay in your home directory, outside this repo:
 | Ghostty | `~/.ghostty` |
 | lazygit | `~/.lazygit.yml` (merged after the shared config in new shells) |
 | SSH | `~/.ssh/config.local`: all hosts, IPs and users (loaded first because SSH's first value wins) |
-| Hammerspoon | `~/.config/hammerspoon/local.lua`: app hotkeys to add, change or turn off (made by `./setup.sh`; menu bar icon → Reload Config) |
+| Hammerspoon | `~/.config/hammerspoon/local.lua`: app hotkeys to add, change or turn off, and the browser every link opens in (made by `./setup.sh`; menu bar icon → Reload Config) |
 
 Put only this Mac's changes in these files. Restart the tool to apply them; Ghostty also supports `Cmd+Shift+,`. Apps using plain JSON (VS Code) have no equivalent include hook.
 

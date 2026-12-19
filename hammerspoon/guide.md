@@ -8,13 +8,15 @@
 | App hotkeys | `app_keys.lua`, letters in `apps.lua` | Caps Lock (or Right ⌘) + a letter opens an app (a new window if it has none showing); again hides it. Caps Lock or Right ⌘ tapped alone = ⌘` (next window). Right ⌘ + Option pressed together and let go locks the screen |
 | Window width for Raycast | `side_width.lua` | `sideWidth("left", 40)`: the focused window full height at 40% width; Raycast's `l 40` / `r 40` call it ([guide](../optional/raycast/README.md)) |
 | Screenshot to clipboard | `screenshot_clip.lua` | Copies each new screenshot in `~/Documents/Screenshot` to the clipboard |
+| Links | `links.lua` | Default browser that opens every link in one browser and profile, set in `local.lua`: `browser = { app = "Google Chrome", profile = "Profile 1" }` (how to stop: top of the file). Off when not set |
 
 **Add an app hotkey on every Mac:** add a line to `apps.lua`, with the app's name as in `/Applications` without `.app` (`M = "Mail"`).
 
-**This Mac only (not committed):** `~/.config/hammerspoon/local.lua` (made by `./setup.sh`), same shape, adds, changes or turns off letters:
+**This Mac only (not committed):** `~/.config/hammerspoon/local.lua` (made by `./setup.sh`), same shape, adds, changes or turns off letters, and sets the browser for links:
 
 ```lua
 return {
+  browser = { app = "Google Chrome", profile = "Profile 1" }, -- every link opens here (profile optional)
   apps = {
     M = "Mail",     -- add
     B = "Safari",   -- change

@@ -81,6 +81,9 @@ macos_settings() {
   mkdir -p "$HOME/Documents/Screenshot"
   defaults write com.apple.screencapture location -string "$HOME/Documents/Screenshot"
   defaults write com.apple.screencapture show-thumbnail -bool false
+  # Save a file, never clipboard-only (an old version of this script set that, and it stuck)
+  defaults write com.apple.screencapture target -string file
+  defaults write com.apple.screencapture target-screenshot -string file
   ok "screenshots: saved to ~/Documents/Screenshot, and copied to the clipboard by Hammerspoon"
 
   # Never idle-sleep (replaces Amphetamine): a login item runs `caffeinate -i` and launchd restarts it
@@ -151,6 +154,8 @@ macos_uninstall() {
   done
   defaults delete com.apple.screencapture location 2>/dev/null
   defaults delete com.apple.screencapture show-thumbnail 2>/dev/null
+  defaults delete com.apple.screencapture target 2>/dev/null
+  defaults delete com.apple.screencapture target-screenshot 2>/dev/null
   launchctl bootout "gui/$(id -u)/$CAFFEINATE_LABEL" 2>/dev/null
   rm -f "$CAFFEINATE_PLIST"
   killall Dock Finder 2>/dev/null
