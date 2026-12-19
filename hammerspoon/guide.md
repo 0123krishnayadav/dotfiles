@@ -27,7 +27,7 @@ return {
 
 Every letter in either file works with Caps Lock and Right ⌘, so Right ⌘ + that letter is no longer ⌘ + it (left ⌘ is untouched).
 
-Caps Lock is turned into Right Control (`hidutil`) while Hammerspoon runs, and back to Caps Lock when it quits. Caps Lock + a key with no app does nothing; Right ⌘ + it is plain ⌘ (Right ⌘ + C = Copy). In password fields macOS hides keys from Hammerspoon, so there Caps Lock is plain Control.
+Caps Lock is turned into Right Control (`hidutil`) while Hammerspoon runs, and back to Caps Lock when it quits. Caps Lock + a key with no app does nothing; Right ⌘ + it is plain ⌘ (Right ⌘ + X = Cut). In password fields macOS hides keys from Hammerspoon, so there Caps Lock is plain Control.
 
 **Apply:** menu bar icon → Reload Config. If the Dock ring's trackpad gesture stops working, quit and reopen Hammerspoon instead.
 

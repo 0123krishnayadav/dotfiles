@@ -4,6 +4,7 @@
 return {
   apps = {
     B = "Brave Browser",
+    C = "Claude", -- Claude Code (Right ⌘ + C is no longer Copy: use left ⌘)
     G = "Brave Browser",
     F = "Finder", -- new windows open your home folder (macos/setup.sh)
     T = "Ghostty",
