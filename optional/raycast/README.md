@@ -18,7 +18,7 @@ Everything else is Raycast's default. An import (step 4) brings all of this back
 | Extensions → Window Management | Aliases below; window gaps inner 8, outer 0 |
 | Extensions → Clipboard History | Hotkey `⌘ H`, kept 3 months, ignores Keychain Access and Passwords |
 | Extensions → File Actions | Hotkey `⌘ O` (step 6), Terminal App Ghostty |
-| Extensions → Script Commands | Folder `~/dotfiles/optional/raycast/scripts`, aliases `l` and `r` (step 7) |
+| Extensions → Script Commands | Folder `~/dotfiles/optional/raycast/scripts`, aliases `l` and `r` (step 7); **Keep Running** (step 7) |
 
 Window aliases, full height at a set width (type the alias in Raycast, then Enter):
 
@@ -49,7 +49,7 @@ To set one by hand: Settings → Extensions → Window Management → the comman
    ```
 
    (or Raycast → Import Extension). Then in Settings → Extensions → File Actions, set its hotkey to `⌘ O` (acts on the Finder selection) and its Terminal App to Ghostty.
-7. **Any-width `l`/`r`** (needs Hammerspoon running): Settings → Extensions → Script Commands → Add Directories → `~/dotfiles/optional/raycast/scripts`. Then give **Left Width** the alias `l` and **Right Width** the alias `r` (Settings → Extensions → Script Commands → the command → Alias).
+7. **Any-width `l`/`r`** (needs Hammerspoon running): Settings → Extensions → Script Commands → Add Directories → `~/dotfiles/optional/raycast/scripts`. Then give **Left Width** the alias `l` and **Right Width** the alias `r` (Settings → Extensions → Script Commands → the command → Alias). The same folder adds **Keep Running**: run it once to keep the Mac awake with the lid closed and the screen off (asks for your password), again to stop (`macos/keep-running.sh toggle`).
 8. **Leave Hammerspoon's keys alone:** `Option+Space` (Dock ring). A Raycast hotkey on it wins and Hammerspoon's doesn't fire; clear it in Settings → Extensions.
 
 **Check:** `⌘ Space` opens Raycast, typing `ter` lists Ghostty first, `l50` puts the window on the left half, `r 37` puts it on the right at 37%, and `⌘ O` on a file in Finder opens File Actions.

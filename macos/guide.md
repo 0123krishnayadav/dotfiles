@@ -20,3 +20,5 @@ diff /tmp/a /tmp/b         # the key to write
 **Undo all:** `./setup.sh --uninstall macos`.
 
 Privacy permissions can't be scripted: `./setup.sh permissions` opens each pane.
+
+**Keep Running (lid closed):** `./macos/keep-running.sh` (asks for your password) keeps the Mac running with the lid shut and the screen off, no external display needed, until Ctrl+C. `toggle` runs it in the background instead (a password dialog; run `toggle` again to stop), which is what Raycast's **Keep Running** does. It uses `pmset disablesleep 1` and puts it back when it stops, and on battery stops at 10%. If it was killed hard: `./macos/keep-running.sh off`; `status` shows which is on.
