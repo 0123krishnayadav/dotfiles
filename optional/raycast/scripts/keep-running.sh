@@ -6,4 +6,4 @@
 # @raycast.mode silent
 # @raycast.packageName System
 
-exec "$(dirname "$0")/../../../macos/keep-running.sh" toggle # silent mode shows the last line
+exec “$(dirname “$(readlink -f “$0”)“)/../../../macos/keep-running.sh” toggle # silent mode shows the last line
