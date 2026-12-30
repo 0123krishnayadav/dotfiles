@@ -32,15 +32,21 @@ return {
     },
   },
 
-  -- Completion: Tab accepts (super-tab preset), Enter accepts too
+  -- Completion: Tab accepts (super-tab preset), Enter accepts too. Suggestions show only in the
+  -- menu, as in VS Code, with no gray preview text at the cursor
   {
     "saghen/blink.cmp",
-    opts = { keymap = { preset = "super-tab", ["<CR>"] = { "accept", "fallback" } } },
+    opts = {
+      keymap = { preset = "super-tab", ["<CR>"] = { "accept", "fallback" } },
+      completion = { ghost_text = { enabled = false } },
+    },
   },
 
   {
     "neovim/nvim-lspconfig",
     opts = {
+      -- No gray types inside the code (Space u h shows them)
+      inlay_hints = { enabled = false },
       servers = {
         bashls = {}, -- LazyVim has no bash extra
         -- No LSP formatting for TS/JS, JSON and YAML, so only prettier (with a config) formats them

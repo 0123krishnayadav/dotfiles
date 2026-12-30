@@ -67,7 +67,9 @@ done
 unset f
 
 
-# Keep ZDOTDIR for this shell but don't pass it on: installers (uv, bun, rustup, fnm, ...) append
+# Keep ZDOTDIR for this shell but don't pass it on: installers (uv, bun, fnm, ...) append
 # to ${ZDOTDIR:-$HOME}/.zshrc, so with it exported they'd write into this repo instead of ~/.zshrc.
+# Not covered: rustup writes to ~/.zshenv, which links to this repo. Install it with
+# --no-modify-path (.zprofile already adds ~/.cargo/bin).
 # A new zsh still finds its config: it reads ~/.zshenv, which sets ZDOTDIR again.
 typeset +x ZDOTDIR
