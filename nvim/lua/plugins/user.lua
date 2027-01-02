@@ -22,7 +22,7 @@ return {
     },
   },
 
-  -- Inline git blame at the end of the current line, like GitLens (Space u B turns it off / on)
+  -- Inline git blame at the end of the current line, like GitLens
   {
     "lewis6991/gitsigns.nvim",
     opts = {
